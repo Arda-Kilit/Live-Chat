@@ -1,0 +1,16 @@
+/* Sunset Theme */
+[data-theme="sunset"] {
+    --bg-primary: #fff5e6;
+    --bg-secondary: #ffe8d9;
+    --bg-tertiary: #ffffff;
+    --bg-hover: rgba(255, 100, 50, 0.05);
+    --text-primary: #c45c2c;
+    --text-secondary: #e08e5c;
+    --text-tertiary: #f0b88c;
+    --accent: #ff6b4a;
+    --accent-dark: #e05a3c;
+    --accent-light: #ffe0d4;
+    --border: #ffd4bc;
+    --message-own: #ffdbc8;
+    --message-other: #ffffff;
+}

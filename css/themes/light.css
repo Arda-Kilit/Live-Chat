@@ -1,0 +1,18 @@
+/* Light Theme */
+[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f0f2f5;
+    --bg-tertiary: #ffffff;
+    --bg-hover: rgba(0, 0, 0, 0.05);
+    --text-primary: #111b21;
+    --text-secondary: #667781;
+    --text-tertiary: #8696a0;
+    --accent: #00a884;
+    --accent-dark: #008f6b;
+    --accent-light: #d9f0ec;
+    --border: #e9edef;
+    --message-own: #dcf8c6;
+    --message-other: #ffffff;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.08);
+}

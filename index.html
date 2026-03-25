@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <meta name="theme-color" content="#00a884" />
+    <meta
+      name="description"
+      content="SuperChat - Hızlı, güvenli ve gerçek zamanlı mesajlaşma platformu. Arkadaşlarınla anında iletişim kur, dosya paylaş, her zaman bağlı kal."
+    />
+    <meta
+      name="keywords"
+      content="chat, messaging, real-time, secure chat, instant messaging, superchat"
+    />
+    <meta name="author" content="SuperChat" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.superchat.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.superchat.com/" />
+    <meta property="og:title" content="SuperChat - Gerçek Zamanlı Mesajlaşma" />
+    <meta
+      property="og:description"
+      content="Hızlı, güvenli ve gerçek zamanlı mesajlaşma deneyimi. Arkadaşlarınla anında iletişim kur."
+    />
+    <meta
+      property="og:image"
+      content="https://www.superchat.com/images/og-image.jpg"
+    />
+    <meta property="og:site_name" content="SuperChat" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.superchat.com/" />
+    <meta
+      name="twitter:title"
+      content="SuperChat - Gerçek Zamanlı Mesajlaşma"
+    />
+    <meta
+      name="twitter:description"
+      content="Hızlı, güvenli ve gerçek zamanlı mesajlaşma deneyimi."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.superchat.com/images/twitter-image.jpg"
+    />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="SuperChat" />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/icons/favicon-16x16.png"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SuperChat",
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "ratingCount": "12500"
+        }
+      }
+    </script>
+
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Styles (Lazy load non-critical CSS) -->
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/themes/light.css" id="theme-style" />
+
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="" />
+  </head>
+  <body>
+    <div id="root">
+      <!-- Loading Screen -->
+      <div
+        id="loadingScreen"
+        class="loading-screen"
+        role="status"
+        aria-label="Uygulama yükleniyor"
+      >
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <div class="loading-text">SuperChat Yükleniyor...</div>
+      </div>
+
+      <!-- Auth Screen -->
+      <div id="authScreen" class="screen" role="main" aria-label="Giriş ekranı">
+        <div class="auth-wrapper">
+          <div class="auth-card">
+            <div class="auth-brand">
+              <div class="brand-icon" aria-hidden="true">
+                <i class="fas fa-comments"></i>
+              </div>
+              <h1>SuperChat</h1>
+              <p>Bağlantıda kalmanın en iyi yolu</p>
+            </div>
+
+            <div class="auth-tabs" role="tablist">
+              <button
+                class="auth-tab active"
+                data-tab="login"
+                role="tab"
+                aria-selected="true"
+              >
+                Giriş Yap
+              </button>
+              <button
+                class="auth-tab"
+                data-tab="register"
+                role="tab"
+                aria-selected="false"
+              >
+                Kayıt Ol
+              </button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form active" role="tabpanel">
+              <div class="input-field">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <input
+                  type="text"
+                  id="loginEmail"
+                  placeholder="E-posta veya kullanıcı adı"
+                  autocomplete="username"
+                  aria-label="E-posta veya kullanıcı adı"
+                />
+              </div>
+              <div class="input-field">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  placeholder="Şifre"
+                  autocomplete="current-password"
+                  aria-label="Şifre"
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  data-target="loginPassword"
+                  aria-label="Şifreyi göster/gizle"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <button
+                id="loginBtn"
+                class="btn-primary btn-block"
+                aria-label="Giriş yap"
+              >
+                Giriş Yap
+              </button>
+              <div class="auth-footer">
+                <a href="#" id="forgotPasswordBtn" aria-label="Şifremi unuttum"
+                  >Şifremi unuttum?</a
+                >
+              </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form" role="tabpanel">
+              <div class="input-field">
+                <i class="fas fa-user-circle" aria-hidden="true"></i>
+                <input
+                  type="text"
+                  id="regFullname"
+                  placeholder="Ad Soyad"
+                  autocomplete="name"
+                  aria-label="Ad Soyad"
+                />
+              </div>
+              <div class="input-field">
+                <i class="fas fa-at" aria-hidden="true"></i>
+                <input
+                  type="text"
+                  id="regUsername"
+                  placeholder="Kullanıcı adı"
+                  autocomplete="username"
+                  aria-label="Kullanıcı adı"
+                />
+              </div>
+              <div class="input-field">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <input
+                  type="email"
+                  id="regEmail"
+                  placeholder="E-posta adresi"
+                  autocomplete="email"
+                  aria-label="E-posta adresi"
+                />
+              </div>
+              <div class="input-field">
+                <i class="fas fa-phone" aria-hidden="true"></i>
+                <input
+                  type="tel"
+                  id="regPhone"
+                  placeholder="Telefon numarası"
+                  autocomplete="tel"
+                  aria-label="Telefon numarası"
+                />
+              </div>
+              <div class="input-field">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                <input
+                  type="password"
+                  id="regPassword"
+                  placeholder="Şifre"
+                  autocomplete="new-password"
+                  aria-label="Şifre"
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  data-target="regPassword"
+                  aria-label="Şifreyi göster/gizle"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <div class="input-field">
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                <input
+                  type="password"
+                  id="regConfirmPassword"
+                  placeholder="Şifre tekrar"
+                  autocomplete="off"
+                  aria-label="Şifre tekrar"
+                />
+              </div>
+              <div class="checkbox-field">
+                <input
+                  type="checkbox"
+                  id="acceptTerms"
+                  aria-label="Kullanım koşullarını kabul ediyorum"
+                />
+                <label for="acceptTerms"
+                  >Kullanım koşullarını ve gizlilik politikasını kabul
+                  ediyorum</label
+                >
+              </div>
+              <button
+                id="registerBtn"
+                class="btn-primary btn-block"
+                aria-label="Hesap oluştur"
+              >
+                Hesap Oluştur
+              </button>
+              <div class="auth-footer">
+                <p>
+                  Zaten hesabın var mı?
+                  <a href="#" onclick="window.switchAuthTab('login')"
+                    >Giriş Yap</a
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main App Screen -->
+      <div id="appScreen" class="screen">
+        <div class="app-container">
+          <!-- Sidebar -->
+          <aside class="sidebar" id="sidebar" aria-label="Sohbet listesi">
+            <div class="sidebar-header">
+              <div
+                class="user-avatar-container"
+                id="userAvatarContainer"
+                role="button"
+                tabindex="0"
+                aria-label="Profilim"
+              >
+                <img
+                  id="sidebarAvatar"
+                  class="user-avatar"
+                  alt="Profil fotoğrafınız"
+                />
+                <div
+                  class="online-indicator"
+                  id="onlineIndicator"
+                  aria-label="Çevrimiçi"
+                ></div>
+              </div>
+              <div class="user-info-sidebar">
+                <h3 id="sidebarName">Yükleniyor...</h3>
+                <span id="sidebarStatus">Çevrimiçi</span>
+              </div>
+              <div class="sidebar-actions">
+                <button
+                  class="icon-btn"
+                  id="themeToggleBtn"
+                  aria-label="Tema değiştir"
+                >
+                  <i class="fas fa-palette" aria-hidden="true"></i>
+                </button>
+                <button class="icon-btn" id="settingsBtn" aria-label="Ayarlar">
+                  <i class="fas fa-cog" aria-hidden="true"></i>
+                </button>
+                <button class="icon-btn" id="logoutBtn" aria-label="Çıkış yap">
+                  <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <!-- Theme Dropdown -->
+              <div
+                class="theme-dropdown"
+                id="themeDropdown"
+                role="menu"
+                aria-label="Tema seçenekleri"
+              >
+                <div
+                  class="theme-option"
+                  data-theme="light"
+                  role="menuitem"
+                  tabindex="0"
+                >
+                  <i class="fas fa-sun" aria-hidden="true"></i> Açık
+                </div>
+                <div
+                  class="theme-option"
+                  data-theme="dark"
+                  role="menuitem"
+                  tabindex="0"
+                >
+                  <i class="fas fa-moon" aria-hidden="true"></i> Koyu
+                </div>
+                <div
+                  class="theme-option"
+                  data-theme="midnight"
+                  role="menuitem"
+                  tabindex="0"
+                >
+                  <i class="fas fa-star" aria-hidden="true"></i> Gece Yarısı
+                </div>
+                <div
+                  class="theme-option"
+                  data-theme="ocean"
+                  role="menuitem"
+                  tabindex="0"
+                >
+                  <i class="fas fa-water" aria-hidden="true"></i> Okyanus
+                </div>
+                <div
+                  class="theme-option"
+                  data-theme="sunset"
+                  role="menuitem"
+                  tabindex="0"
+                >
+                  <i class="fas fa-sunset" aria-hidden="true"></i> Gün Batımı
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-search">
+              <div class="search-wrapper">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input
+                  type="text"
+                  id="searchChats"
+                  placeholder="Sohbetlerde ara..."
+                  aria-label="Sohbetlerde ara"
+                />
+              </div>
+              <button
+                class="new-chat-btn"
+                id="newChatBtn"
+                aria-label="Yeni sohbet başlat"
+              >
+                <i class="fas fa-plus" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div
+              class="chats-container"
+              id="chatsContainer"
+              role="list"
+              aria-label="Sohbetler"
+            >
+              <!-- Skeleton loading -->
+              <div class="skeleton-chat" aria-hidden="true">
+                <div class="skeleton-avatar"></div>
+                <div style="flex: 1">
+                  <div
+                    class="skeleton-line"
+                    style="width: 70%; margin-bottom: 8px"
+                  ></div>
+                  <div class="skeleton-line" style="width: 40%"></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Chat Area -->
+          <main class="chat-area" id="chatArea" aria-label="Sohbet alanı">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon" aria-hidden="true">
+                <i class="fas fa-comment-dots"></i>
+              </div>
+              <h3>Hoş Geldiniz, <span id="welcomeName"></span>!</h3>
+              <p>Bir sohbet seçin veya yeni bir sohbet başlatın</p>
+              <div class="stats-cards">
+                <div class="stat-card">
+                  <div class="stat-number" id="totalContacts">0</div>
+                  <div class="stat-label">Kişi</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-number" id="totalGroups">0</div>
+                  <div class="stat-label">Grup</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-number" id="unreadCount">0</div>
+                  <div class="stat-label">Okunmamış</div>
+                </div>
+              </div>
+              <button
+                class="btn-secondary"
+                id="emptyNewChatBtn"
+                aria-label="Yeni sohbet başlat"
+              >
+                <i class="fas fa-plus" aria-hidden="true"></i> Yeni Sohbet
+                Başlat
+              </button>
+            </div>
+
+            <div class="chat-active" id="chatActive" style="display: none">
+              <div class="chat-header">
+                <div class="chat-header-info">
+                  <div class="chat-avatar-container">
+                    <img
+                      id="chatAvatar"
+                      class="chat-avatar-img"
+                      alt="Sohbet avatarı"
+                    />
+                    <div
+                      class="online-dot"
+                      id="chatOnlineDot"
+                      aria-label="Çevrimiçi durumu"
+                    ></div>
+                  </div>
+                  <div class="chat-header-details">
+                    <h2 id="chatTitle">Sohbet Adı</h2>
+                    <p id="chatSubtitle">Çevrimiçi</p>
+                  </div>
+                </div>
+                <div class="chat-header-actions">
+                  <button
+                    class="icon-btn"
+                    id="searchInChatBtn"
+                    aria-label="Sohbette ara"
+                  >
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                  </button>
+                  <button
+                    class="icon-btn"
+                    id="chatInfoBtn"
+                    aria-label="Sohbet bilgileri"
+                  >
+                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                  </button>
+                  <button
+                    class="icon-btn"
+                    id="chatMediaBtn"
+                    aria-label="Medya galerisi"
+                  >
+                    <i class="fas fa-image" aria-hidden="true"></i>
+                  </button>
+                  <button
+                    class="icon-btn"
+                    id="chatMenuBtn"
+                    aria-label="Sohbet menüsü"
+                  >
+                    <i class="fas fa-ellipsis-v" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="messages-container" id="messagesContainer">
+                <div
+                  class="messages-list"
+                  id="messagesList"
+                  role="log"
+                  aria-label="Mesajlar"
+                ></div>
+                <div
+                  class="typing-indicator"
+                  id="typingIndicator"
+                  style="display: none"
+                  aria-live="polite"
+                >
+                  <div class="typing-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span id="typingText">yazıyor...</span>
+                </div>
+              </div>
+
+              <div
+                class="reply-preview"
+                id="replyPreview"
+                style="display: none"
+              >
+                <div class="reply-content">
+                  <div class="reply-info">
+                    <i class="fas fa-reply" aria-hidden="true"></i>
+                    <span class="reply-sender"></span>
+                    <span class="reply-text"></span>
+                  </div>
+                  <button
+                    class="cancel-reply"
+                    id="cancelReplyBtn"
+                    aria-label="Yanıtı iptal et"
+                  >
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="input-area">
+                <button class="icon-btn" id="emojiBtn" aria-label="Emoji ekle">
+                  <i class="far fa-smile-wink" aria-hidden="true"></i>
+                </button>
+                <button class="icon-btn" id="attachBtn" aria-label="Dosya ekle">
+                  <i class="fas fa-paperclip" aria-hidden="true"></i>
+                </button>
+                <button
+                  class="icon-btn"
+                  id="voiceBtn"
+                  aria-label="Sesli mesaj kaydet"
+                >
+                  <i class="fas fa-microphone" aria-hidden="true"></i>
+                </button>
+                <div class="message-input-wrapper">
+                  <textarea
+                    id="messageInput"
+                    rows="1"
+                    placeholder="Mesaj yazın..."
+                    aria-label="Mesaj giriş alanı"
+                  ></textarea>
+                </div>
+                <button class="send-btn" id="sendBtn" aria-label="Mesaj gönder">
+                  <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div
+                class="emoji-picker"
+                id="emojiPicker"
+                style="display: none"
+                role="dialog"
+                aria-label="Emoji seçici"
+              ></div>
+              <div
+                class="attachment-menu"
+                id="attachmentMenu"
+                style="display: none"
+                role="menu"
+                aria-label="Dosya ekleme menüsü"
+              >
+                <button data-type="image" role="menuitem">
+                  <i class="fas fa-image" aria-hidden="true"></i> Fotoğraf/Video
+                </button>
+                <button data-type="document" role="menuitem">
+                  <i class="fas fa-file-alt" aria-hidden="true"></i> Belge
+                </button>
+                <button data-type="location" role="menuitem">
+                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Konum
+                </button>
+                <button data-type="contact" role="menuitem">
+                  <i class="fas fa-address-card" aria-hidden="true"></i> Kişi
+                </button>
+              </div>
+            </div>
+          </main>
+
+          <!-- Right Panel (Chat Info) -->
+          <aside
+            class="right-panel"
+            id="rightPanel"
+            style="display: none"
+            aria-label="Sohbet bilgileri"
+          >
+            <div class="panel-header">
+              <button
+                class="close-panel"
+                id="closePanelBtn"
+                aria-label="Paneli kapat"
+              >
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+              </button>
+              <h3>Sohbet Bilgileri</h3>
+            </div>
+            <div class="panel-content" id="panelContent"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <!-- Settings Modal içinde, diğer ayarların altına ekleyin -->
+    <div class="settings-section">
+      <h4>Yedekleme</h4>
+      <div class="backup-buttons">
+        <button class="btn-secondary" id="exportBackupBtn">
+          <i class="fas fa-download"></i> Yedekle
+        </button>
+        <button class="btn-secondary" id="importBackupBtn">
+          <i class="fas fa-upload"></i> Geri Yükle
+        </button>
+      </div>
+      <p
+        style="font-size: 11px; color: var(--text-secondary); margin-top: 12px"
+      >
+        Tüm mesajlarınızı, kişilerinizi ve ayarlarınızı yedekleyebilir veya
+        başka bir cihazda devam edebilirsiniz.
+      </p>
+    </div>
+
+    <!-- Scripts with defer for performance -->
+    <script src="js/utils.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/chat.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

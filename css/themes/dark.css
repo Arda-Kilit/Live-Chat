@@ -1,0 +1,18 @@
+/* Dark Theme */
+[data-theme="dark"] {
+    --bg-primary: #111b21;
+    --bg-secondary: #1e2a3a;
+    --bg-tertiary: #1e2a3a;
+    --bg-hover: rgba(255, 255, 255, 0.05);
+    --text-primary: #e9edef;
+    --text-secondary: #8696a0;
+    --text-tertiary: #667781;
+    --accent: #00a884;
+    --accent-dark: #008f6b;
+    --accent-light: #1e3a3a;
+    --border: #2a3942;
+    --message-own: #005c4b;
+    --message-other: #1e2a3a;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.3);
+}

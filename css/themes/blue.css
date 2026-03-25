@@ -1,0 +1,12 @@
+[data-theme="blue"] {
+    --primary: #0088cc;
+    --primary-dark: #0066a0;
+    --sidebar-bg: #f0f2f5;
+    --chat-bg: #e7f3ff;
+    --message-own: #dcf8c6;
+    --message-other: #ffffff;
+    --header-bg: #f0f2f5;
+    --input-bg: #ffffff;
+    --border: #e9edef;
+    --gray: #667781;
+}

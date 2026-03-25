@@ -1,0 +1,12 @@
+[data-theme="purple"] {
+    --primary: #9b59b6;
+    --primary-dark: #8e44ad;
+    --sidebar-bg: #f0f2f5;
+    --chat-bg: #f3e5f5;
+    --message-own: #dcf8c6;
+    --message-other: #ffffff;
+    --header-bg: #f0f2f5;
+    --input-bg: #ffffff;
+    --border: #e9edef;
+    --gray: #667781;
+}

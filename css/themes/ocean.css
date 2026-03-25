@@ -1,0 +1,16 @@
+/* Ocean Theme */
+[data-theme="ocean"] {
+    --bg-primary: #e8f4fd;
+    --bg-secondary: #d4eaf7;
+    --bg-tertiary: #ffffff;
+    --bg-hover: rgba(0, 100, 150, 0.05);
+    --text-primary: #005c8a;
+    --text-secondary: #2c7ab1;
+    --text-tertiary: #6c9ebf;
+    --accent: #0099cc;
+    --accent-dark: #0077aa;
+    --accent-light: #cceeff;
+    --border: #c0e0f0;
+    --message-own: #b8e2f2;
+    --message-other: #ffffff;
+}

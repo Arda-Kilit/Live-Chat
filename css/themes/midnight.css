@@ -1,0 +1,18 @@
+/* Midnight Theme */
+[data-theme="midnight"] {
+    --bg-primary: #0a0c10;
+    --bg-secondary: #15171c;
+    --bg-tertiary: #1e2028;
+    --bg-hover: rgba(255, 255, 255, 0.05);
+    --text-primary: #e4e6eb;
+    --text-secondary: #b0b3b8;
+    --text-tertiary: #8a8d93;
+    --accent: #5865f2;
+    --accent-dark: #4752c4;
+    --accent-light: #2c2f3a;
+    --border: #2d2f36;
+    --message-own: #2c3e50;
+    --message-other: #1e2028;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
