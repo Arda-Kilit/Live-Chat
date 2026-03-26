@@ -1,142 +1,69 @@
-// ========================================
-// SUPERCHAT - MAIN APPLICATION
-// ========================================
+let appReady = false;
 
-let currentUser = null;
-let appInitialized = false;
-
-/**
- * Initialize the application
- */
 function init() {
-    if (appInitialized) return;
-    appInitialized = true;
+    if (appReady) return;
+    appReady = true;
 
-    console.log('SuperChat initializing...');
-
-    // Temayı yükle (auth.js'deki loadTheme kullanılacak)
-    // Burada tema yükleme işlemini auth.js'e bırakıyoruz
-
-    // Setup global error handler
+    setupEventListeners();
     setupErrorHandling();
 
-    // Setup click handlers for modals
-    setupModalHandlers();
-
-    // Initialize emoji picker
-    setupEmojiPicker();
-
-    // Hide loading screen after delay
     setTimeout(() => {
-        const loadingScreen = document.getElementById('loadingScreen');
-        if (loadingScreen) loadingScreen.classList.add('hide');
-    }, 500);
-
-    // Auth initialization zaten auth.js'de yapılacak
-    // initAuth() auth.js'de DOMContentLoaded'da çağrılıyor
+        document.getElementById('loadingScreen').classList.add('hide');
+    }, 2000);
 }
 
-/**
- * Setup global error handling
- */
+function setupEventListeners() {
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal.active').forEach(m => m.classList.remove('active'));
+            document.getElementById('infoPanel').style.display = 'none';
+            document.getElementById('sidebar').classList.remove('open');
+        }
+    });
+
+    const mobileMenu = document.getElementById('mobileMenuBtn');
+    const sidebar = document.getElementById('sidebar');
+    if (mobileMenu && sidebar) {
+        mobileMenu.addEventListener('click', () => {
+            animationManager.animateSidebar(sidebar, true);
+        });
+    }
+
+    window.addEventListener('online', () => showToast('Bağlantı geri geldi', 'success'));
+    window.addEventListener('offline', () => showToast('Bağlantı kesildi', 'error'));
+}
+
 function setupErrorHandling() {
-    window.addEventListener('error', (event) => {
-        console.error('Global error:', event.error);
+    window.addEventListener('error', (e) => {
+        console.error('Hata:', e.error);
         showToast('Bir hata oluştu', 'error');
     });
-
-    window.addEventListener('unhandledrejection', (event) => {
-        console.error('Unhandled rejection:', event.reason);
-        showToast('Bir hata oluştu', 'error');
+    window.addEventListener('unhandledrejection', (e) => {
+        console.error('Promise hatası:', e.reason);
     });
 }
 
-/**
- * Setup modal handlers
- */
-function setupModalHandlers() {
-    // Close modals on outside click
-    document.querySelectorAll('.modal').forEach(modal => {
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('active');
-            }
-        });
-    });
-
-    // Close modal buttons
-    document.querySelectorAll('.close-modal').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const modal = btn.closest('.modal');
-            if (modal) modal.classList.remove('active');
-        });
-    });
-}
-
-/**
- * Setup emoji picker
- */
-function setupEmojiPicker() {
-    const emojis = ['😀', '😂', '😍', '🥰', '😎', '😢', '😡', '👍', '❤️', '🎉', '🔥', '💀', '👋', '🙏', '💯', '✨', '⭐', '🍕', '🍺', '🎸', '⚽', '🏀', '🎮', '💻', '🚗', '✈️', '🌍', '🌈', '🎨', '💰'];
-    const container = document.getElementById('emojiPicker');
-    if (container) {
-        container.innerHTML = emojis.map(emoji => `
-            <button type="button" aria-label="Emoji ${emoji}">${emoji}</button>
-        `).join('');
-
-        container.querySelectorAll('button').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const input = document.getElementById('messageInput');
-                if (input) {
-                    input.value += btn.textContent;
-                    container.style.display = 'none';
-                    input.focus();
-                }
-            });
-        });
-    }
-}
-
-/**
- * Setup mobile sidebar toggle
- */
-function setupMobileSidebar() {
-    if (window.innerWidth <= 768) {
-        const sidebar = document.getElementById('sidebar');
-        const emptyNewChat = document.getElementById('emptyNewChatBtn');
-        const chatArea = document.querySelector('.chat-area');
-
-        if (sidebar) sidebar.classList.add('closed');
-
-        if (emptyNewChat) {
-            emptyNewChat.addEventListener('click', () => {
-                if (sidebar) sidebar.classList.add('open');
-            });
+// PWA Installation
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const installBtn = document.createElement('button');
+    installBtn.className = 'btn-secondary';
+    installBtn.innerHTML = '<i class="fas fa-download"></i> Uygulamayı Yükle';
+    installBtn.onclick = async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
         }
-
-        if (chatArea) {
-            chatArea.addEventListener('click', () => {
-                if (sidebar) sidebar.classList.remove('open');
-            });
-        }
-    }
-}
-
-// Run on load
-document.addEventListener('DOMContentLoaded', () => {
-    init();
-    setupMobileSidebar();
+    };
+    const modal = document.getElementById('settingsModal');
+    if (modal) modal.querySelector('.modal-body')?.prepend(installBtn);
 });
 
-// Handle window resize
-window.addEventListener('resize', () => {
-    if (window.innerWidth > 768) {
-        const sidebar = document.getElementById('sidebar');
-        if (sidebar) sidebar.classList.remove('open', 'closed');
-    } else {
-        const sidebar = document.getElementById('sidebar');
-        if (sidebar && !sidebar.classList.contains('open')) {
-            sidebar.classList.add('closed');
-        }
-    }
-});
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/service-worker.js').catch(console.log);
+}
+
+document.addEventListener('DOMContentLoaded', init);

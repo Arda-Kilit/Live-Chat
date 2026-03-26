@@ -4,676 +4,2839 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"
     />
-    <meta name="theme-color" content="#00a884" />
+    <meta name="theme-color" content="#2aab6e" />
     <meta
       name="description"
-      content="SuperChat - Hızlı, güvenli ve gerçek zamanlı mesajlaşma platformu. Arkadaşlarınla anında iletişim kur, dosya paylaş, her zaman bağlı kal."
+      content="SuperChat - Dünyanın en hızlı ve güvenli mesajlaşma platformu"
     />
-    <meta
-      name="keywords"
-      content="chat, messaging, real-time, secure chat, instant messaging, superchat"
-    />
-    <meta name="author" content="SuperChat" />
-    <meta name="robots" content="index, follow" />
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://www.superchat.com/" />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.superchat.com/" />
-    <meta property="og:title" content="SuperChat - Gerçek Zamanlı Mesajlaşma" />
-    <meta
-      property="og:description"
-      content="Hızlı, güvenli ve gerçek zamanlı mesajlaşma deneyimi. Arkadaşlarınla anında iletişim kur."
-    />
-    <meta
-      property="og:image"
-      content="https://www.superchat.com/images/og-image.jpg"
-    />
-    <meta property="og:site_name" content="SuperChat" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://www.superchat.com/" />
-    <meta
-      name="twitter:title"
-      content="SuperChat - Gerçek Zamanlı Mesajlaşma"
-    />
-    <meta
-      name="twitter:description"
-      content="Hızlı, güvenli ve gerçek zamanlı mesajlaşma deneyimi."
-    />
-    <meta
-      name="twitter:image"
-      content="https://www.superchat.com/images/twitter-image.jpg"
-    />
-
-    <!-- PWA -->
-    <link rel="manifest" href="/manifest.json" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
-    <meta name="apple-mobile-web-app-title" content="SuperChat" />
-    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <title>SuperChat | Premium Mesajlaşma Deneyimi</title>
     <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/icons/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="/icons/favicon-16x16.png"
-    />
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "SuperChat",
-        "applicationCategory": "CommunicationApplication",
-        "operatingSystem": "Web, iOS, Android",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "ratingCount": "12500"
-        }
-      }
-    </script>
-
-    <!-- Preconnect for Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-
-    <!-- Fonts & Icons -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
       rel="stylesheet"
     />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-    <!-- Styles (Lazy load non-critical CSS) -->
-    <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/themes/light.css" id="theme-style" />
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: #0a0c10;
+        color: #fff;
+        overflow: hidden;
+        height: 100vh;
+      }
 
-    <!-- CSRF Token -->
-    <meta name="csrf-token" content="" />
+      /* ========== PREMIUM SCROLLBAR ========== */
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      /* ========== SCREENS ========== */
+      .screen {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      }
+      .screen.active {
+        display: block;
+        opacity: 1;
+      }
+
+      /* ========== PREMIUM LOADING ========== */
+      .loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1a2a3a 0%, #0a1a2a 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        transition: opacity 0.6s ease;
+      }
+      .loading-screen.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .loading-logo {
+        width: 100px;
+        height: 100px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 40px;
+        animation: logoFloat 2s ease infinite;
+      }
+      @keyframes logoFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        50% {
+          transform: translateY(-10px);
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+      }
+      .loading-logo i {
+        font-size: 48px;
+        color: #2aab6e;
+      }
+      .loading-text {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        background: linear-gradient(135deg, #fff, #2aab6e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 20px;
+      }
+      .loading-bar {
+        width: 280px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .loading-progress {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #2aab6e, #4caf50);
+        border-radius: 4px;
+        animation: loadingProgress 2s ease forwards;
+      }
+      @keyframes loadingProgress {
+        0% {
+          width: 0%;
+        }
+        100% {
+          width: 100%;
+        }
+      }
+
+      /* ========== PREMIUM AUTH ========== */
+      .auth-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 20% 30%, #1a2a3a, #0a0c10);
+      }
+      .auth-particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .particle {
+        position: absolute;
+        background: rgba(42, 171, 110, 0.3);
+        border-radius: 50%;
+        animation: particleFloat 20s infinite;
+      }
+      @keyframes particleFloat {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.5;
+        }
+        90% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+      .auth-container {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .auth-card {
+        background: rgba(20, 30, 40, 0.8);
+        backdrop-filter: blur(20px);
+        border-radius: 48px;
+        padding: 50px 40px;
+        width: 100%;
+        max-width: 460px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        animation: cardGlow 3s ease infinite;
+      }
+      @keyframes cardGlow {
+        0%,
+        100% {
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        50% {
+          box-shadow: 0 25px 60px -12px rgba(42, 171, 110, 0.3);
+        }
+      }
+      .auth-logo {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #2aab6e, #1e8a58);
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+        box-shadow: 0 10px 25px -5px rgba(42, 171, 110, 0.4);
+      }
+      .auth-logo i {
+        font-size: 40px;
+        color: white;
+      }
+      .auth-card h1 {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        background: linear-gradient(135deg, #fff, #2aab6e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .auth-card p {
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 40px;
+        font-size: 14px;
+      }
+      .auth-tabs {
+        display: flex;
+        gap: 12px;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 6px;
+        border-radius: 60px;
+        margin-bottom: 32px;
+      }
+      .tab-btn {
+        flex: 1;
+        padding: 14px;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 60px;
+        transition: all 0.3s ease;
+        font-size: 15px;
+      }
+      .tab-btn.active {
+        background: #2aab6e;
+        color: white;
+        box-shadow: 0 5px 15px rgba(42, 171, 110, 0.3);
+      }
+      .auth-form {
+        display: none;
+        animation: formSlide 0.4s ease;
+      }
+      .auth-form.active {
+        display: block;
+      }
+      @keyframes formSlide {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .input-group {
+        position: relative;
+        margin-bottom: 20px;
+      }
+      .input-group i {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 18px;
+      }
+      .input-group input {
+        width: 100%;
+        padding: 16px 20px 16px 52px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 60px;
+        color: white;
+        font-size: 15px;
+        transition: all 0.3s ease;
+      }
+      .input-group input:focus {
+        outline: none;
+        border-color: #2aab6e;
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 0 3px rgba(42, 171, 110, 0.2);
+      }
+      .input-group input::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+      }
+      .btn-primary {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #2aab6e, #1e8a58);
+        border: none;
+        border-radius: 60px;
+        font-weight: 700;
+        font-size: 16px;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 12px;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(42, 171, 110, 0.5);
+      }
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+      .auth-link {
+        display: block;
+        text-align: center;
+        margin-top: 24px;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 13px;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .auth-link:hover {
+        color: #2aab6e;
+      }
+
+      /* ========== PREMIUM APP LAYOUT ========== */
+      .app-container {
+        display: flex;
+        height: 100vh;
+        width: 100%;
+        background: #0a0c10;
+      }
+
+      /* ========== PREMIUM SIDEBAR ========== */
+      .sidebar {
+        width: 380px;
+        background: #111317;
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      }
+      .sidebar-header {
+        padding: 24px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .avatar-wrapper {
+        position: relative;
+        cursor: pointer;
+      }
+      .avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(42, 171, 110, 0.5);
+        transition: transform 0.3s;
+      }
+      .avatar:hover {
+        transform: scale(1.05);
+      }
+      .online-dot {
+        position: absolute;
+        bottom: 3px;
+        right: 3px;
+        width: 12px;
+        height: 12px;
+        background: #2aab6e;
+        border-radius: 50%;
+        border: 2px solid #111317;
+      }
+      .user-text h3 {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .user-text p {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .sidebar-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .icon-btn {
+        width: 42px;
+        height: 42px;
+        background: rgba(255, 255, 255, 0.05);
+        border: none;
+        border-radius: 50%;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 18px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .icon-btn:hover {
+        background: rgba(42, 171, 110, 0.2);
+        color: #2aab6e;
+        transform: scale(1.05);
+      }
+      .search-area {
+        padding: 16px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .search-box {
+        position: relative;
+      }
+      .search-box i {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 14px;
+      }
+      .search-box input {
+        width: 100%;
+        padding: 14px 20px 14px 48px;
+        background: rgba(255, 255, 255, 0.05);
+        border: none;
+        border-radius: 40px;
+        color: white;
+        font-size: 14px;
+        transition: all 0.3s;
+      }
+      .search-box input:focus {
+        outline: none;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .chats-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 8px 0;
+      }
+      .chat-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 20px;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+      }
+      .chat-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .chat-item.active {
+        background: linear-gradient(
+          90deg,
+          rgba(42, 171, 110, 0.15),
+          transparent
+        );
+        border-left: 3px solid #2aab6e;
+      }
+      .chat-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .chat-avatar-placeholder {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #2aab6e, #1e8a58);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .chat-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .chat-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 6px;
+      }
+      .chat-name {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .chat-time {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .chat-preview {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.5);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .unread-badge {
+        background: #2aab6e;
+        padding: 3px 8px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+        min-width: 22px;
+        text-align: center;
+      }
+
+      /* ========== PREMIUM CHAT AREA ========== */
+      .chat-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: #0a0c10;
+        position: relative;
+      }
+      .empty-state {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        animation: fadeIn 0.5s;
+      }
+      .empty-state-icon {
+        width: 140px;
+        height: 140px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .empty-state-icon i {
+        font-size: 60px;
+        color: rgba(255, 255, 255, 0.2);
+      }
+      .empty-state h2 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .empty-state p {
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 32px;
+      }
+      .chat-container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .chat-header {
+        padding: 16px 24px;
+        background: rgba(17, 19, 23, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .chat-header-info {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .chat-avatar-sm {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .chat-header-text h3 {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .chat-header-text p {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .chat-header-actions {
+        display: flex;
+        gap: 12px;
+      }
+      .messages-area {
+        flex: 1;
+        overflow-y: auto;
+        padding: 24px;
+        background-image: radial-gradient(
+          circle at 25% 40%,
+          rgba(255, 255, 255, 0.02) 1px,
+          transparent 1px
+        );
+        background-size: 24px 24px;
+      }
+      .messages-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .message {
+        display: flex;
+        max-width: 70%;
+        animation: messageSlide 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      }
+      .message.own {
+        align-self: flex-end;
+      }
+      .message.other {
+        align-self: flex-start;
+      }
+      .message-bubble {
+        background: #1e2a3a;
+        padding: 12px 16px;
+        border-radius: 22px;
+        position: relative;
+      }
+      .message.own .message-bubble {
+        background: linear-gradient(135deg, #2aab6e, #1e8a58);
+      }
+      .message-text {
+        font-size: 14px;
+        line-height: 1.45;
+        word-wrap: break-word;
+      }
+      .message-meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+        font-size: 10px;
+        color: rgba(255, 255, 255, 0.5);
+        justify-content: flex-end;
+      }
+      .message-image {
+        max-width: 260px;
+        max-height: 260px;
+        border-radius: 16px;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .message-image:hover {
+        transform: scale(1.02);
+      }
+      @keyframes messageSlide {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .typing-indicator {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 13px;
+      }
+      .typing-dots {
+        display: flex;
+        gap: 4px;
+      }
+      .typing-dots span {
+        width: 6px;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        animation: typingBounce 1.4s infinite;
+      }
+      .typing-dots span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .typing-dots span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      @keyframes typingBounce {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+        }
+        30% {
+          transform: translateY(-6px);
+        }
+      }
+      .input-section {
+        padding: 16px 24px;
+        background: rgba(17, 19, 23, 0.95);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: flex-end;
+        gap: 14px;
+      }
+      .input-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .input-wrapper {
+        flex: 1;
+      }
+      .input-wrapper textarea {
+        width: 100%;
+        padding: 12px 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border: none;
+        border-radius: 30px;
+        color: white;
+        font-size: 15px;
+        font-family: inherit;
+        resize: none;
+        max-height: 120px;
+        line-height: 1.4;
+        transition: all 0.2s;
+      }
+      .input-wrapper textarea:focus {
+        outline: none;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .send-button {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, #2aab6e, #1e8a58);
+        border: none;
+        border-radius: 50%;
+        color: white;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .send-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(42, 171, 110, 0.4);
+      }
+
+      /* ========== PREMIUM RIGHT PANEL ========== */
+      .info-panel {
+        width: 380px;
+        background: #111317;
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        flex-direction: column;
+        animation: panelSlide 0.3s ease;
+      }
+      @keyframes panelSlide {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+      .panel-header {
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .panel-header h3 {
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .panel-content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 24px;
+        text-align: center;
+      }
+
+      /* ========== PREMIUM MODALS ========== */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(12px);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal.active {
+        display: flex;
+        animation: modalFade 0.2s ease;
+      }
+      @keyframes modalFade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .modal-content {
+        background: #111317;
+        border-radius: 32px;
+        width: 90%;
+        max-width: 520px;
+        max-height: 85vh;
+        overflow: auto;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        animation: modalScale 0.3s ease;
+      }
+      @keyframes modalScale {
+        from {
+          transform: scale(0.95);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .modal-header {
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .modal-header h3 {
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .close-modal {
+        background: rgba(255, 255, 255, 0.05);
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .close-modal:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .modal-body {
+        padding: 24px;
+      }
+      .modal-body input,
+      .modal-body textarea {
+        width: 100%;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        color: white;
+        font-size: 14px;
+      }
+      .modal-body input:focus,
+      .modal-body textarea:focus {
+        outline: none;
+        border-color: #2aab6e;
+      }
+      .user-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+        cursor: pointer;
+        border-radius: 20px;
+        transition: 0.2s;
+      }
+      .user-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .avatar-md {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .donation-amounts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .donation-amounts button {
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .donation-amounts button:hover {
+        background: #2aab6e;
+        border-color: #2aab6e;
+      }
+      .settings-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .settings-item span i {
+        margin-right: 12px;
+        color: #2aab6e;
+      }
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 52px;
+        height: 28px;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 34px;
+        transition: 0.3s;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 24px;
+        width: 24px;
+        left: 2px;
+        bottom: 2px;
+        background: white;
+        border-radius: 50%;
+        transition: 0.3s;
+      }
+      input:checked + .slider {
+        background: #2aab6e;
+      }
+      input:checked + .slider:before {
+        transform: translateX(24px);
+      }
+      .leaderboard-filters {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .filter-btn {
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border: none;
+        border-radius: 40px;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .filter-btn.active {
+        background: #2aab6e;
+      }
+      .leaderboard-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .badge-card {
+        text-align: center;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 24px;
+        margin-bottom: 16px;
+      }
+      .badge-card.earned {
+        border: 1px solid #2aab6e;
+      }
+      .badge-card.locked {
+        opacity: 0.5;
+      }
+      .badge-icon {
+        font-size: 56px;
+        margin-bottom: 12px;
+      }
+
+      /* ========== TOAST & CONFETTI ========== */
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%) translateY(30px);
+        background: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(12px);
+        padding: 14px 28px;
+        border-radius: 60px;
+        color: white;
+        font-size: 14px;
+        font-weight: 500;
+        z-index: 3000;
+        display: none;
+        white-space: nowrap;
+        animation: toastUp 0.3s forwards;
+      }
+      @keyframes toastUp {
+        to {
+          transform: translateX(-50%) translateY(0);
+          opacity: 1;
+        }
+      }
+      .confetti-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      /* ========== RESPONSIVE ========== */
+      @media (max-width: 768px) {
+        .sidebar {
+          position: absolute;
+          left: 0;
+          top: 0;
+          height: 100%;
+          z-index: 25;
+          transform: translateX(-100%);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .info-panel {
+          width: 100%;
+          position: absolute;
+          right: 0;
+          top: 0;
+          height: 100%;
+          z-index: 25;
+        }
+        .message {
+          max-width: 85%;
+        }
+        .toast {
+          white-space: normal;
+          text-align: center;
+          max-width: 90%;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root">
-      <!-- Loading Screen -->
-      <div
-        id="loadingScreen"
-        class="loading-screen"
-        role="status"
-        aria-label="Uygulama yükleniyor"
-      >
-        <div class="loading-spinner" aria-hidden="true"></div>
-        <div class="loading-text">SuperChat Yükleniyor...</div>
+    <div id="app">
+      <!-- PREMIUM LOADING -->
+      <div id="loadingScreen" class="loading-screen">
+        <div class="loading-logo"><i class="fas fa-paper-plane"></i></div>
+        <div class="loading-text">SuperChat</div>
+        <div class="loading-bar"><div class="loading-progress"></div></div>
       </div>
 
-      <!-- Auth Screen -->
-      <div id="authScreen" class="screen" role="main" aria-label="Giriş ekranı">
-        <div class="auth-wrapper">
+      <!-- PREMIUM AUTH SCREEN -->
+      <div id="authScreen" class="screen">
+        <div class="auth-bg"></div>
+        <div class="auth-particles" id="particles"></div>
+        <div class="auth-container">
           <div class="auth-card">
-            <div class="auth-brand">
-              <div class="brand-icon" aria-hidden="true">
-                <i class="fas fa-comments"></i>
-              </div>
-              <h1>SuperChat</h1>
-              <p>Bağlantıda kalmanın en iyi yolu</p>
+            <div class="auth-logo"><i class="fas fa-paper-plane"></i></div>
+            <h1>SuperChat</h1>
+            <p>Bağlantıda kalmanın en iyi yolu</p>
+            <div class="auth-tabs">
+              <button class="tab-btn active" data-tab="login">Giriş Yap</button>
+              <button class="tab-btn" data-tab="register">Hesap Oluştur</button>
             </div>
-
-            <div class="auth-tabs" role="tablist">
-              <button
-                class="auth-tab active"
-                data-tab="login"
-                role="tab"
-                aria-selected="true"
-              >
-                Giriş Yap
-              </button>
-              <button
-                class="auth-tab"
-                data-tab="register"
-                role="tab"
-                aria-selected="false"
-              >
-                Kayıt Ol
-              </button>
-            </div>
-
-            <!-- Login Form -->
-            <div id="loginForm" class="auth-form active" role="tabpanel">
-              <div class="input-field">
-                <i class="fas fa-envelope" aria-hidden="true"></i>
-                <input
+            <div id="loginForm" class="auth-form active">
+              <div class="input-group">
+                <i class="fas fa-envelope"></i
+                ><input
                   type="text"
                   id="loginEmail"
                   placeholder="E-posta veya kullanıcı adı"
-                  autocomplete="username"
-                  aria-label="E-posta veya kullanıcı adı"
                 />
               </div>
-              <div class="input-field">
-                <i class="fas fa-lock" aria-hidden="true"></i>
-                <input
+              <div class="input-group">
+                <i class="fas fa-lock"></i
+                ><input
                   type="password"
                   id="loginPassword"
                   placeholder="Şifre"
-                  autocomplete="current-password"
-                  aria-label="Şifre"
                 />
-                <button
-                  type="button"
-                  class="toggle-password"
-                  data-target="loginPassword"
-                  aria-label="Şifreyi göster/gizle"
-                >
-                  <i class="fas fa-eye"></i>
-                </button>
               </div>
-              <button
-                id="loginBtn"
-                class="btn-primary btn-block"
-                aria-label="Giriş yap"
+              <button id="loginBtn" class="btn-primary">Giriş Yap</button>
+              <a href="#" id="forgotPassword" class="auth-link"
+                >Şifremi unuttum?</a
               >
-                Giriş Yap
-              </button>
-              <div class="auth-footer">
-                <a href="#" id="forgotPasswordBtn" aria-label="Şifremi unuttum"
-                  >Şifremi unuttum?</a
-                >
-              </div>
             </div>
-
-            <!-- Register Form -->
-            <div id="registerForm" class="auth-form" role="tabpanel">
-              <div class="input-field">
-                <i class="fas fa-user-circle" aria-hidden="true"></i>
-                <input
-                  type="text"
-                  id="regFullname"
-                  placeholder="Ad Soyad"
-                  autocomplete="name"
-                  aria-label="Ad Soyad"
-                />
+            <div id="registerForm" class="auth-form">
+              <div class="input-group">
+                <i class="fas fa-user"></i
+                ><input type="text" id="regFullname" placeholder="Ad Soyad" />
               </div>
-              <div class="input-field">
-                <i class="fas fa-at" aria-hidden="true"></i>
-                <input
+              <div class="input-group">
+                <i class="fas fa-at"></i
+                ><input
                   type="text"
                   id="regUsername"
                   placeholder="Kullanıcı adı"
-                  autocomplete="username"
-                  aria-label="Kullanıcı adı"
                 />
               </div>
-              <div class="input-field">
-                <i class="fas fa-envelope" aria-hidden="true"></i>
-                <input
-                  type="email"
-                  id="regEmail"
-                  placeholder="E-posta adresi"
-                  autocomplete="email"
-                  aria-label="E-posta adresi"
-                />
+              <div class="input-group">
+                <i class="fas fa-envelope"></i
+                ><input type="email" id="regEmail" placeholder="E-posta" />
               </div>
-              <div class="input-field">
-                <i class="fas fa-phone" aria-hidden="true"></i>
-                <input
-                  type="tel"
-                  id="regPhone"
-                  placeholder="Telefon numarası"
-                  autocomplete="tel"
-                  aria-label="Telefon numarası"
-                />
+              <div class="input-group">
+                <i class="fas fa-phone"></i
+                ><input type="tel" id="regPhone" placeholder="Telefon" />
               </div>
-              <div class="input-field">
-                <i class="fas fa-lock" aria-hidden="true"></i>
-                <input
-                  type="password"
-                  id="regPassword"
-                  placeholder="Şifre"
-                  autocomplete="new-password"
-                  aria-label="Şifre"
-                />
-                <button
-                  type="button"
-                  class="toggle-password"
-                  data-target="regPassword"
-                  aria-label="Şifreyi göster/gizle"
-                >
-                  <i class="fas fa-eye"></i>
-                </button>
+              <div class="input-group">
+                <i class="fas fa-lock"></i
+                ><input type="password" id="regPassword" placeholder="Şifre" />
               </div>
-              <div class="input-field">
-                <i class="fas fa-check-circle" aria-hidden="true"></i>
-                <input
+              <div class="input-group">
+                <i class="fas fa-check-circle"></i
+                ><input
                   type="password"
                   id="regConfirmPassword"
                   placeholder="Şifre tekrar"
-                  autocomplete="off"
-                  aria-label="Şifre tekrar"
                 />
               </div>
-              <div class="checkbox-field">
-                <input
-                  type="checkbox"
-                  id="acceptTerms"
-                  aria-label="Kullanım koşullarını kabul ediyorum"
-                />
-                <label for="acceptTerms"
-                  >Kullanım koşullarını ve gizlilik politikasını kabul
-                  ediyorum</label
-                >
-              </div>
-              <button
-                id="registerBtn"
-                class="btn-primary btn-block"
-                aria-label="Hesap oluştur"
-              >
+              <button id="registerBtn" class="btn-primary">
                 Hesap Oluştur
               </button>
-              <div class="auth-footer">
-                <p>
-                  Zaten hesabın var mı?
-                  <a href="#" onclick="window.switchAuthTab('login')"
-                    >Giriş Yap</a
-                  >
-                </p>
-              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Main App Screen -->
+      <!-- PREMIUM MAIN APP -->
       <div id="appScreen" class="screen">
         <div class="app-container">
           <!-- Sidebar -->
-          <aside class="sidebar" id="sidebar" aria-label="Sohbet listesi">
+          <div class="sidebar" id="sidebar">
             <div class="sidebar-header">
-              <div
-                class="user-avatar-container"
-                id="userAvatarContainer"
-                role="button"
-                tabindex="0"
-                aria-label="Profilim"
-              >
-                <img
-                  id="sidebarAvatar"
-                  class="user-avatar"
-                  alt="Profil fotoğrafınız"
-                />
-                <div
-                  class="online-indicator"
-                  id="onlineIndicator"
-                  aria-label="Çevrimiçi"
-                ></div>
-              </div>
-              <div class="user-info-sidebar">
-                <h3 id="sidebarName">Yükleniyor...</h3>
-                <span id="sidebarStatus">Çevrimiçi</span>
+              <div class="user-profile">
+                <div class="avatar-wrapper">
+                  <img id="userAvatar" class="avatar" alt="Avatar" />
+                  <div class="online-dot"></div>
+                </div>
+                <div class="user-text">
+                  <h3 id="userName">Yükleniyor...</h3>
+                  <p id="userStatus">Çevrimiçi</p>
+                </div>
               </div>
               <div class="sidebar-actions">
-                <button
-                  class="icon-btn"
-                  id="themeToggleBtn"
-                  aria-label="Tema değiştir"
-                >
-                  <i class="fas fa-palette" aria-hidden="true"></i>
+                <button id="newChatBtn" class="icon-btn">
+                  <i class="fas fa-edit"></i>
                 </button>
-                <button class="icon-btn" id="settingsBtn" aria-label="Ayarlar">
-                  <i class="fas fa-cog" aria-hidden="true"></i>
+                <button id="settingsBtn" class="icon-btn">
+                  <i class="fas fa-cog"></i>
                 </button>
-                <button class="icon-btn" id="logoutBtn" aria-label="Çıkış yap">
-                  <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
-                </button>
-              </div>
-
-              <!-- Theme Dropdown -->
-              <div
-                class="theme-dropdown"
-                id="themeDropdown"
-                role="menu"
-                aria-label="Tema seçenekleri"
-              >
-                <div
-                  class="theme-option"
-                  data-theme="light"
-                  role="menuitem"
-                  tabindex="0"
-                >
-                  <i class="fas fa-sun" aria-hidden="true"></i> Açık
-                </div>
-                <div
-                  class="theme-option"
-                  data-theme="dark"
-                  role="menuitem"
-                  tabindex="0"
-                >
-                  <i class="fas fa-moon" aria-hidden="true"></i> Koyu
-                </div>
-                <div
-                  class="theme-option"
-                  data-theme="midnight"
-                  role="menuitem"
-                  tabindex="0"
-                >
-                  <i class="fas fa-star" aria-hidden="true"></i> Gece Yarısı
-                </div>
-                <div
-                  class="theme-option"
-                  data-theme="ocean"
-                  role="menuitem"
-                  tabindex="0"
-                >
-                  <i class="fas fa-water" aria-hidden="true"></i> Okyanus
-                </div>
-                <div
-                  class="theme-option"
-                  data-theme="sunset"
-                  role="menuitem"
-                  tabindex="0"
-                >
-                  <i class="fas fa-sunset" aria-hidden="true"></i> Gün Batımı
-                </div>
               </div>
             </div>
-
-            <div class="sidebar-search">
-              <div class="search-wrapper">
-                <i class="fas fa-search" aria-hidden="true"></i>
-                <input
+            <div class="search-area">
+              <div class="search-box">
+                <i class="fas fa-search"></i
+                ><input
                   type="text"
                   id="searchChats"
                   placeholder="Sohbetlerde ara..."
-                  aria-label="Sohbetlerde ara"
                 />
               </div>
-              <button
-                class="new-chat-btn"
-                id="newChatBtn"
-                aria-label="Yeni sohbet başlat"
-              >
-                <i class="fas fa-plus" aria-hidden="true"></i>
-              </button>
             </div>
+            <div class="chats-list" id="chatsList"></div>
+          </div>
 
-            <div
-              class="chats-container"
-              id="chatsContainer"
-              role="list"
-              aria-label="Sohbetler"
-            >
-              <!-- Skeleton loading -->
-              <div class="skeleton-chat" aria-hidden="true">
-                <div class="skeleton-avatar"></div>
-                <div style="flex: 1">
-                  <div
-                    class="skeleton-line"
-                    style="width: 70%; margin-bottom: 8px"
-                  ></div>
-                  <div class="skeleton-line" style="width: 40%"></div>
-                </div>
+          <!-- Chat Area -->
+          <div class="chat-main">
+            <div id="emptyState" class="empty-state">
+              <div class="empty-state-icon">
+                <i class="fas fa-comments"></i>
               </div>
-            </div>
-          </aside>
-
-          <!-- Main Chat Area -->
-          <main class="chat-area" id="chatArea" aria-label="Sohbet alanı">
-            <div class="empty-state" id="emptyState">
-              <div class="empty-icon" aria-hidden="true">
-                <i class="fas fa-comment-dots"></i>
-              </div>
-              <h3>Hoş Geldiniz, <span id="welcomeName"></span>!</h3>
+              <h2>Hoş Geldiniz</h2>
               <p>Bir sohbet seçin veya yeni bir sohbet başlatın</p>
-              <div class="stats-cards">
-                <div class="stat-card">
-                  <div class="stat-number" id="totalContacts">0</div>
-                  <div class="stat-label">Kişi</div>
-                </div>
-                <div class="stat-card">
-                  <div class="stat-number" id="totalGroups">0</div>
-                  <div class="stat-label">Grup</div>
-                </div>
-                <div class="stat-card">
-                  <div class="stat-number" id="unreadCount">0</div>
-                  <div class="stat-label">Okunmamış</div>
-                </div>
-              </div>
               <button
-                class="btn-secondary"
-                id="emptyNewChatBtn"
-                aria-label="Yeni sohbet başlat"
+                id="emptyNewChat"
+                class="btn-primary"
+                style="width: auto; padding: 12px 32px"
               >
-                <i class="fas fa-plus" aria-hidden="true"></i> Yeni Sohbet
-                Başlat
+                Yeni Sohbet
               </button>
             </div>
-
-            <div class="chat-active" id="chatActive" style="display: none">
+            <div
+              id="chatContainer"
+              class="chat-container"
+              style="display: none"
+            >
               <div class="chat-header">
                 <div class="chat-header-info">
-                  <div class="chat-avatar-container">
-                    <img
-                      id="chatAvatar"
-                      class="chat-avatar-img"
-                      alt="Sohbet avatarı"
-                    />
-                    <div
-                      class="online-dot"
-                      id="chatOnlineDot"
-                      aria-label="Çevrimiçi durumu"
-                    ></div>
-                  </div>
-                  <div class="chat-header-details">
-                    <h2 id="chatTitle">Sohbet Adı</h2>
-                    <p id="chatSubtitle">Çevrimiçi</p>
+                  <img id="chatAvatar" class="chat-avatar-sm" />
+                  <div class="chat-header-text">
+                    <h3 id="chatTitle">Sohbet</h3>
+                    <p id="chatStatus">Çevrimiçi</p>
                   </div>
                 </div>
                 <div class="chat-header-actions">
-                  <button
-                    class="icon-btn"
-                    id="searchInChatBtn"
-                    aria-label="Sohbette ara"
-                  >
-                    <i class="fas fa-search" aria-hidden="true"></i>
+                  <button id="donationBtn" class="icon-btn">
+                    <i class="fas fa-gift"></i>
                   </button>
-                  <button
-                    class="icon-btn"
-                    id="chatInfoBtn"
-                    aria-label="Sohbet bilgileri"
-                  >
-                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                  <button id="leaderboardBtn" class="icon-btn">
+                    <i class="fas fa-trophy"></i>
                   </button>
-                  <button
-                    class="icon-btn"
-                    id="chatMediaBtn"
-                    aria-label="Medya galerisi"
-                  >
-                    <i class="fas fa-image" aria-hidden="true"></i>
+                  <button id="infoBtn" class="icon-btn">
+                    <i class="fas fa-info-circle"></i>
                   </button>
-                  <button
-                    class="icon-btn"
-                    id="chatMenuBtn"
-                    aria-label="Sohbet menüsü"
-                  >
-                    <i class="fas fa-ellipsis-v" aria-hidden="true"></i>
+                  <button id="menuBtn" class="icon-btn">
+                    <i class="fas fa-ellipsis-v"></i>
                   </button>
                 </div>
               </div>
-
-              <div class="messages-container" id="messagesContainer">
+              <div class="messages-area" id="messagesArea">
+                <div class="messages-list" id="messagesList"></div>
                 <div
-                  class="messages-list"
-                  id="messagesList"
-                  role="log"
-                  aria-label="Mesajlar"
-                ></div>
-                <div
-                  class="typing-indicator"
                   id="typingIndicator"
+                  class="typing-indicator"
                   style="display: none"
-                  aria-live="polite"
                 >
-                  <div class="typing-dots" aria-hidden="true">
+                  <div class="typing-dots">
                     <span></span><span></span><span></span>
                   </div>
-                  <span id="typingText">yazıyor...</span>
+                  <span>yazıyor...</span>
                 </div>
               </div>
-
-              <div
-                class="reply-preview"
-                id="replyPreview"
-                style="display: none"
-              >
-                <div class="reply-content">
-                  <div class="reply-info">
-                    <i class="fas fa-reply" aria-hidden="true"></i>
-                    <span class="reply-sender"></span>
-                    <span class="reply-text"></span>
-                  </div>
-                  <button
-                    class="cancel-reply"
-                    id="cancelReplyBtn"
-                    aria-label="Yanıtı iptal et"
-                  >
-                    <i class="fas fa-times" aria-hidden="true"></i>
+              <div class="input-section">
+                <div class="input-actions">
+                  <button id="emojiBtn" class="icon-btn">
+                    <i class="far fa-smile-wink"></i></button
+                  ><button id="attachBtn" class="icon-btn">
+                    <i class="fas fa-paperclip"></i>
                   </button>
                 </div>
-              </div>
-
-              <div class="input-area">
-                <button class="icon-btn" id="emojiBtn" aria-label="Emoji ekle">
-                  <i class="far fa-smile-wink" aria-hidden="true"></i>
-                </button>
-                <button class="icon-btn" id="attachBtn" aria-label="Dosya ekle">
-                  <i class="fas fa-paperclip" aria-hidden="true"></i>
-                </button>
-                <button
-                  class="icon-btn"
-                  id="voiceBtn"
-                  aria-label="Sesli mesaj kaydet"
-                >
-                  <i class="fas fa-microphone" aria-hidden="true"></i>
-                </button>
-                <div class="message-input-wrapper">
+                <div class="input-wrapper">
                   <textarea
                     id="messageInput"
                     rows="1"
                     placeholder="Mesaj yazın..."
-                    aria-label="Mesaj giriş alanı"
                   ></textarea>
                 </div>
-                <button class="send-btn" id="sendBtn" aria-label="Mesaj gönder">
-                  <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                <button id="sendBtn" class="send-button">
+                  <i class="fas fa-paper-plane"></i>
                 </button>
               </div>
-
               <div
-                class="emoji-picker"
                 id="emojiPicker"
-                style="display: none"
-                role="dialog"
-                aria-label="Emoji seçici"
+                class="emoji-picker"
+                style="
+                  display: none;
+                  position: absolute;
+                  bottom: 100px;
+                  left: 20px;
+                  background: #111317;
+                  border-radius: 28px;
+                  padding: 16px;
+                  width: 320px;
+                  display: grid;
+                  grid-template-columns: repeat(8, 1fr);
+                  gap: 8px;
+                  z-index: 100;
+                  border: 1px solid rgba(255, 255, 255, 0.1);
+                "
               ></div>
               <div
-                class="attachment-menu"
-                id="attachmentMenu"
-                style="display: none"
-                role="menu"
-                aria-label="Dosya ekleme menüsü"
+                id="attachMenu"
+                class="attach-menu"
+                style="
+                  display: none;
+                  position: absolute;
+                  bottom: 100px;
+                  left: 20px;
+                  background: #111317;
+                  border-radius: 28px;
+                  overflow: hidden;
+                  z-index: 100;
+                  border: 1px solid rgba(255, 255, 255, 0.1);
+                "
               >
-                <button data-type="image" role="menuitem">
-                  <i class="fas fa-image" aria-hidden="true"></i> Fotoğraf/Video
-                </button>
-                <button data-type="document" role="menuitem">
-                  <i class="fas fa-file-alt" aria-hidden="true"></i> Belge
-                </button>
-                <button data-type="location" role="menuitem">
-                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Konum
-                </button>
-                <button data-type="contact" role="menuitem">
-                  <i class="fas fa-address-card" aria-hidden="true"></i> Kişi
+                <button
+                  data-type="image"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    width: 100%;
+                    padding: 14px 20px;
+                    background: none;
+                    border: none;
+                    color: white;
+                    cursor: pointer;
+                  "
+                >
+                  <i class="fas fa-image"></i> Fotoğraf</button
+                ><button
+                  data-type="file"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    width: 100%;
+                    padding: 14px 20px;
+                    background: none;
+                    border: none;
+                    color: white;
+                    cursor: pointer;
+                  "
+                >
+                  <i class="fas fa-file-alt"></i> Belge</button
+                ><button
+                  data-type="location"
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    width: 100%;
+                    padding: 14px 20px;
+                    background: none;
+                    border: none;
+                    color: white;
+                    cursor: pointer;
+                  "
+                >
+                  <i class="fas fa-map-marker-alt"></i> Konum
                 </button>
               </div>
             </div>
-          </main>
+          </div>
 
-          <!-- Right Panel (Chat Info) -->
-          <aside
-            class="right-panel"
-            id="rightPanel"
-            style="display: none"
-            aria-label="Sohbet bilgileri"
-          >
+          <!-- Info Panel -->
+          <div id="infoPanel" class="info-panel" style="display: none">
             <div class="panel-header">
-              <button
-                class="close-panel"
-                id="closePanelBtn"
-                aria-label="Paneli kapat"
-              >
-                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+              <button id="closePanel" class="icon-btn">
+                <i class="fas fa-arrow-left"></i>
               </button>
               <h3>Sohbet Bilgileri</h3>
             </div>
-            <div class="panel-content" id="panelContent"></div>
-          </aside>
+            <div id="panelContent" class="panel-content"></div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <!-- Settings Modal içinde, diğer ayarların altına ekleyin -->
-    <div class="settings-section">
-      <h4>Yedekleme</h4>
-      <div class="backup-buttons">
-        <button class="btn-secondary" id="exportBackupBtn">
-          <i class="fas fa-download"></i> Yedekle
-        </button>
-        <button class="btn-secondary" id="importBackupBtn">
-          <i class="fas fa-upload"></i> Geri Yükle
-        </button>
+    <!-- MODALS -->
+    <div id="newChatModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-plus-circle"></i> Yeni Sohbet</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="input-group">
+            <i class="fas fa-search"></i
+            ><input
+              type="text"
+              id="searchUsers"
+              placeholder="Kullanıcı ara..."
+            />
+          </div>
+          <div id="usersList" class="users-list"></div>
+        </div>
       </div>
-      <p
-        style="font-size: 11px; color: var(--text-secondary); margin-top: 12px"
-      >
-        Tüm mesajlarınızı, kişilerinizi ve ayarlarınızı yedekleyebilir veya
-        başka bir cihazda devam edebilirsiniz.
-      </p>
+    </div>
+    <div id="settingsModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-cog"></i> Ayarlar</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div style="text-align: center; margin-bottom: 24px">
+            <img
+              id="settingsAvatar"
+              class="avatar"
+              style="width: 100px; height: 100px"
+            /><button
+              id="changeAvatarBtn"
+              class="btn-primary"
+              style="margin-top: 12px; padding: 8px 20px"
+            >
+              Fotoğraf Değiştir
+            </button>
+          </div>
+          <input
+            type="text"
+            id="settingsFullname"
+            placeholder="Ad Soyad"
+          /><input
+            type="text"
+            id="settingsUsername"
+            placeholder="Kullanıcı adı"
+          /><input
+            type="email"
+            id="settingsEmail"
+            placeholder="E-posta"
+          /><textarea
+            id="settingsBio"
+            rows="2"
+            placeholder="Hakkımda"
+          ></textarea
+          ><button id="saveProfileBtn" class="btn-primary">
+            Profili Güncelle
+          </button>
+          <div class="settings-item">
+            <span><i class="fas fa-bell"></i> Bildirimler</span
+            ><label class="switch"
+              ><input type="checkbox" id="notifToggle" /><span
+                class="slider"
+              ></span
+            ></label>
+          </div>
+          <div class="settings-item">
+            <span><i class="fas fa-volume-up"></i> Ses Efektleri</span
+            ><label class="switch"
+              ><input type="checkbox" id="soundToggle" checked /><span
+                class="slider"
+              ></span
+            ></label>
+          </div>
+          <div class="settings-item">
+            <span><i class="fas fa-moon"></i> Koyu Mod</span
+            ><label class="switch"
+              ><input type="checkbox" id="darkToggle" /><span
+                class="slider"
+              ></span
+            ></label>
+          </div>
+          <button
+            id="logoutBtn"
+            class="btn-primary"
+            style="background: #ff5252; margin-top: 24px"
+          >
+            Çıkış Yap
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="donationModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-gift"></i> Destek Ol</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="donation-amounts">
+            <button data-amount="10">10₺</button
+            ><button data-amount="50">50₺</button
+            ><button data-amount="100">100₺</button
+            ><button data-amount="250">250₺</button
+            ><button data-amount="500">500₺</button
+            ><button data-amount="1000">1000₺</button>
+          </div>
+          <input
+            type="number"
+            id="customAmount"
+            placeholder="Özel miktar"
+          /><textarea
+            id="donationMsg"
+            rows="2"
+            placeholder="Mesajınız (isteğe bağlı)"
+          ></textarea
+          ><button id="confirmDonation" class="btn-primary">Bağış Yap</button>
+        </div>
+      </div>
+    </div>
+    <div id="leaderboardModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-trophy"></i> Liderlik Tablosu</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="leaderboard-filters">
+            <button class="filter-btn active" data-period="all">
+              Tüm Zamanlar</button
+            ><button class="filter-btn" data-period="month">Bu Ay</button
+            ><button class="filter-btn" data-period="week">Bu Hafta</button>
+          </div>
+          <div id="leaderboardList" class="leaderboard-list"></div>
+        </div>
+      </div>
+    </div>
+    <div id="badgesModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-medal"></i> Rozetlerim</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body" id="badgesList"></div>
+      </div>
     </div>
 
-    <!-- Scripts with defer for performance -->
-    <script src="js/utils.js" defer></script>
-    <script src="js/storage.js" defer></script>
-    <script src="js/api.js" defer></script>
-    <script src="js/auth.js" defer></script>
-    <script src="js/chat.js" defer></script>
-    <script src="js/ui.js" defer></script>
-    <script src="js/app.js" defer></script>
+    <div id="toast" class="toast"></div>
+    <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+    <script>
+      // ==================== FULL PREMIUM SUPERCHAT ====================
+      (function () {
+        // UTILS
+        function formatTime(d) {
+          let date = new Date(d),
+            now = new Date(),
+            diff = now - date;
+          if (diff < 6e4) return "az önce";
+          if (diff < 36e5) return Math.floor(diff / 6e4) + " dk";
+          if (diff < 864e5) return Math.floor(diff / 36e5) + " sa";
+          if (diff < 6048e5) {
+            let days = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+            return days[date.getDay()];
+          }
+          return date.toLocaleDateString("tr-TR");
+        }
+        function escapeHtml(t) {
+          if (!t) return "";
+          let d = document.createElement("div");
+          d.textContent = t;
+          return d.innerHTML;
+        }
+        function showToast(m, t = "info", d = 3000) {
+          let toast = document.getElementById("toast");
+          if (!toast) return;
+          let c = { info: "#2aab6e", success: "#4caf50", error: "#f44336" };
+          toast.textContent = m;
+          toast.style.background = c[t] || c.info;
+          toast.style.display = "block";
+          setTimeout(() => {
+            toast.style.display = "none";
+          }, d);
+        }
+        function playSound(t) {
+          if (localStorage.getItem("soundEnabled") !== "false") {
+            let a = new Audio(
+              "https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3",
+            );
+            a.volume = 0.5;
+            a.play().catch(() => {});
+          }
+        }
+        function generateId() {
+          return (
+            Date.now().toString(36) + Math.random().toString(36).substr(2, 9)
+          );
+        }
+        function scrollToBottom(el) {
+          if (el) el.scrollTop = el.scrollHeight;
+        }
+        function blobToBase64(b) {
+          return new Promise((r, e) => {
+            let fr = new FileReader();
+            fr.onloadend = () => r(fr.result);
+            fr.onerror = e;
+            fr.readAsDataURL(b);
+          });
+        }
+        function getDefaultAvatar(n) {
+          let i = n ? n.charAt(0).toUpperCase() : "?";
+          return `https://ui-avatars.com/api/?name=${encodeURIComponent(i)}&background=2aab6e&color=fff&size=100&bold=true`;
+        }
+
+        // PARTICLES
+        function createParticles() {
+          let container = document.getElementById("particles");
+          if (!container) return;
+          for (let i = 0; i < 50; i++) {
+            let p = document.createElement("div");
+            p.className = "particle";
+            let size = Math.random() * 6 + 2;
+            p.style.width = size + "px";
+            p.style.height = size + "px";
+            p.style.left = Math.random() * 100 + "%";
+            p.style.animationDelay = Math.random() * 20 + "s";
+            p.style.animationDuration = Math.random() * 15 + 10 + "s";
+            container.appendChild(p);
+          }
+        }
+
+        // STORAGE
+        let defaultUsers = [
+          {
+            id: "1",
+            fullname: "Ahmet Yılmaz",
+            username: "ahmet",
+            email: "ahmet@superchat.com",
+            phone: "+905551234567",
+            password: "123456",
+            avatar: null,
+            bio: "Yazılım geliştirici | Teknoloji tutkunu",
+            online: true,
+            lastSeen: new Date(),
+          },
+          {
+            id: "2",
+            fullname: "Ayşe Demir",
+            username: "ayse",
+            email: "ayse@superchat.com",
+            phone: "+905551234568",
+            password: "123456",
+            avatar: null,
+            bio: "UI/UX Tasarımcı | Sanatsever",
+            online: false,
+            lastSeen: new Date(),
+          },
+          {
+            id: "3",
+            fullname: "Mehmet Kaya",
+            username: "mehmet",
+            email: "mehmet@superchat.com",
+            phone: "+905551234569",
+            password: "123456",
+            avatar: null,
+            bio: "Girişimci | Seyahat sever",
+            online: false,
+            lastSeen: new Date(),
+          },
+        ];
+        if (!localStorage.getItem("superchat_users"))
+          localStorage.setItem("superchat_users", JSON.stringify(defaultUsers));
+        if (!localStorage.getItem("superchat_chats"))
+          localStorage.setItem("superchat_chats", "[]");
+        if (!localStorage.getItem("superchat_messages"))
+          localStorage.setItem("superchat_messages", "{}");
+        if (!localStorage.getItem("superchat_donations"))
+          localStorage.setItem("superchat_donations", "[]");
+        if (!localStorage.getItem("superchat_settings"))
+          localStorage.setItem(
+            "superchat_settings",
+            JSON.stringify({
+              soundEnabled: true,
+              notificationsEnabled: true,
+              theme: "light",
+            }),
+          );
+
+        class Storage {
+          async getUsers() {
+            return JSON.parse(localStorage.getItem("superchat_users") || "[]");
+          }
+          async getUserById(i) {
+            let u = await this.getUsers();
+            return u.find((u) => u.id === i);
+          }
+          async getUserByEmailOrUsername(i) {
+            let u = await this.getUsers();
+            return u.find((u) => u.email === i || u.username === i);
+          }
+          async createUser(d) {
+            let u = await this.getUsers();
+            let nu = {
+              id: generateId(),
+              fullname: d.fullname,
+              username: d.username,
+              email: d.email,
+              phone: d.phone,
+              password: d.password,
+              avatar: null,
+              bio: "Merhaba! SuperChat kullanıcısıyım.",
+              online: true,
+              lastSeen: new Date(),
+            };
+            u.push(nu);
+            localStorage.setItem("superchat_users", JSON.stringify(u));
+            return nu;
+          }
+          async updateUser(i, u) {
+            let us = await this.getUsers();
+            let idx = us.findIndex((u) => u.id === i);
+            if (idx !== -1) {
+              us[idx] = { ...us[idx], ...u };
+              localStorage.setItem("superchat_users", JSON.stringify(us));
+              return us[idx];
+            }
+            return null;
+          }
+          async getChats() {
+            return JSON.parse(localStorage.getItem("superchat_chats") || "[]");
+          }
+          async createChat(d) {
+            let c = await this.getChats();
+            let nc = {
+              id: generateId(),
+              ...d,
+              createdAt: new Date(),
+              updatedAt: new Date(),
+            };
+            c.push(nc);
+            localStorage.setItem("superchat_chats", JSON.stringify(c));
+            return nc;
+          }
+          async getChatById(i) {
+            let c = await this.getChats();
+            return c.find((c) => c.id === i);
+          }
+          async updateChat(i, u) {
+            let c = await this.getChats();
+            let idx = c.findIndex((c) => c.id === i);
+            if (idx !== -1) {
+              c[idx] = { ...c[idx], ...u, updatedAt: new Date() };
+              localStorage.setItem("superchat_chats", JSON.stringify(c));
+              return c[idx];
+            }
+            return null;
+          }
+          async getChatMessages(i) {
+            let m = JSON.parse(
+              localStorage.getItem("superchat_messages") || "{}",
+            );
+            return (m[i] || []).sort(
+              (a, b) => new Date(a.timestamp) - new Date(b.timestamp),
+            );
+          }
+          async addMessage(i, m) {
+            let ms = JSON.parse(
+              localStorage.getItem("superchat_messages") || "{}",
+            );
+            if (!ms[i]) ms[i] = [];
+            ms[i].push(m);
+            localStorage.setItem("superchat_messages", JSON.stringify(ms));
+            await this.updateChat(i, { updatedAt: new Date() });
+            return m;
+          }
+          async getDonations() {
+            return JSON.parse(
+              localStorage.getItem("superchat_donations") || "[]",
+            );
+          }
+          async addDonation(d) {
+            let dn = await this.getDonations();
+            dn.unshift(d);
+            localStorage.setItem("superchat_donations", JSON.stringify(dn));
+            return d;
+          }
+          getCurrentUser() {
+            let u = localStorage.getItem("superchat_current_user");
+            return u ? JSON.parse(u) : null;
+          }
+          setCurrentUser(u) {
+            if (u)
+              localStorage.setItem("superchat_current_user", JSON.stringify(u));
+            else localStorage.removeItem("superchat_current_user");
+          }
+          clearSession() {
+            this.setCurrentUser(null);
+          }
+          getSettings() {
+            return JSON.parse(
+              localStorage.getItem("superchat_settings") || "{}",
+            );
+          }
+          saveSettings(s) {
+            localStorage.setItem("superchat_settings", JSON.stringify(s));
+          }
+        }
+        let storage = new Storage();
+
+        // ANIMATIONS
+        class Animations {
+          constructor() {
+            this.canvas = document.getElementById("confettiCanvas");
+            this.ctx = this.canvas?.getContext("2d");
+            this.particles = [];
+            this.animId = null;
+            if (this.canvas) {
+              this.resize();
+              window.addEventListener("resize", () => this.resize());
+            }
+          }
+          resize() {
+            if (this.canvas) {
+              this.canvas.width = window.innerWidth;
+              this.canvas.height = window.innerHeight;
+            }
+          }
+          showConfetti(dur = 3000) {
+            if (!this.ctx) return;
+            this.particles = [];
+            let cols = ["#2aab6e", "#ff6b4a", "#ffd84a", "#4a9fff"];
+            for (let i = 0; i < 150; i++) {
+              this.particles.push({
+                x: Math.random() * this.canvas.width,
+                y: Math.random() * this.canvas.height - this.canvas.height,
+                size: Math.random() * 8 + 4,
+                color: cols[Math.floor(Math.random() * cols.length)],
+                speedX: (Math.random() - 0.5) * 8,
+                speedY: Math.random() * 10 + 5,
+                rot: Math.random() * 360,
+                rotSpeed: (Math.random() - 0.5) * 20,
+              });
+            }
+            if (this.animId) cancelAnimationFrame(this.animId);
+            let start = Date.now();
+            let anim = () => {
+              if (!this.ctx) return;
+              this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+              let all = true;
+              for (let p of this.particles) {
+                if (p.y < this.canvas.height + p.size) {
+                  all = false;
+                  p.x += p.speedX;
+                  p.y += p.speedY;
+                  p.rot += p.rotSpeed;
+                  this.ctx.save();
+                  this.ctx.translate(p.x, p.y);
+                  this.ctx.rotate((p.rot * Math.PI) / 180);
+                  this.ctx.fillStyle = p.color;
+                  this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                  this.ctx.restore();
+                }
+              }
+              if (all || Date.now() - start > dur) {
+                cancelAnimationFrame(this.animId);
+                this.animId = null;
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+              } else {
+                this.animId = requestAnimationFrame(anim);
+              }
+            };
+            anim();
+            playSound("notification");
+          }
+          showDonation(msg, amt, name) {
+            this.showConfetti(3000);
+            let el = document.createElement("div");
+            el.className = "message donation-message";
+            el.innerHTML = `<div class="message-bubble" style="background:linear-gradient(135deg,#2aab6e,#1e8a58);"><div class="message-text">🎁 <strong>${escapeHtml(name)}</strong> <strong style="font-size:16px;">${amt} ₺</strong> bağış yaptı!${msg ? `<br><em>"${escapeHtml(msg)}"</em>` : ""}</div><div class="message-meta">${new Date().toLocaleTimeString("tr-TR")} ❤️</div></div>`;
+            let cont = document.getElementById("messagesList");
+            if (cont) {
+              cont.appendChild(el);
+              el.scrollIntoView({ behavior: "smooth" });
+              setTimeout(() => el.remove(), 8000);
+            }
+          }
+        }
+        let anim = new Animations();
+
+        // GAMIFICATION
+        class Gamification {
+          constructor() {
+            this.badges = [
+              {
+                id: "first_donation",
+                name: "İlk Bağış",
+                desc: "İlk bağışını yaptın!",
+                icon: "🎁",
+                cond: (s) => s.totalDonations >= 1,
+              },
+              {
+                id: "supporter",
+                name: "Destekçi",
+                desc: "100₺ bağış yaptın",
+                icon: "🤝",
+                cond: (s) => s.totalAmount >= 100,
+              },
+              {
+                id: "generous",
+                name: "Cömert",
+                desc: "500₺ bağış yaptın",
+                icon: "💎",
+                cond: (s) => s.totalAmount >= 500,
+              },
+              {
+                id: "active",
+                name: "Aktif Kullanıcı",
+                desc: "50 mesaj gönderdin",
+                icon: "💬",
+                cond: (s) => s.totalMessages >= 50,
+              },
+            ];
+            this.stats = {
+              totalDonations: 0,
+              totalAmount: 0,
+              totalMessages: 0,
+              earnedBadges: [],
+            };
+            this.load();
+          }
+          async load() {
+            let u = storage.getCurrentUser();
+            if (u) {
+              let s = localStorage.getItem(`stats_${u.id}`);
+              if (s) this.stats = JSON.parse(s);
+            }
+          }
+          save() {
+            let u = storage.getCurrentUser();
+            if (u)
+              localStorage.setItem(`stats_${u.id}`, JSON.stringify(this.stats));
+          }
+          async handleDonation(d) {
+            this.stats.totalDonations++;
+            this.stats.totalAmount += d.amount;
+            this.save();
+            this.checkBadges();
+          }
+          handleMessage() {
+            this.stats.totalMessages++;
+            this.save();
+            this.checkBadges();
+          }
+          checkBadges() {
+            let nb = [];
+            for (let b of this.badges) {
+              if (
+                !this.stats.earnedBadges.includes(b.id) &&
+                b.cond(this.stats)
+              ) {
+                this.stats.earnedBadges.push(b.id);
+                nb.push(b);
+              }
+            }
+            if (nb.length) {
+              this.save();
+              for (let b of nb) this.showBadge(b);
+            }
+            return nb;
+          }
+          showBadge(b) {
+            showToast(`${b.icon} ${b.name} - ${b.desc}`, "success", 4000);
+            anim.showConfetti(1000);
+          }
+          async showBadgesModal() {
+            let m = document.getElementById("badgesModal");
+            let c = document.getElementById("badgesList");
+            if (c) {
+              c.innerHTML = this.badges
+                .map(
+                  (b) =>
+                    `<div class="badge-card ${this.stats.earnedBadges.includes(b.id) ? "earned" : "locked"}"><div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div><div class="badge-desc" style="font-size:12px;color:rgba(255,255,255,0.6);">${b.desc}</div></div>`,
+                )
+                .join("");
+            }
+            m.classList.add("active");
+          }
+        }
+        let game = new Gamification();
+
+        // LEADERBOARD
+        class Leaderboard {
+          constructor() {
+            this.donations = [];
+            this.period = "all";
+            this.load();
+          }
+          async load() {
+            this.donations = await storage.getDonations();
+          }
+          async addDonation(d) {
+            this.donations.unshift(d);
+            localStorage.setItem(
+              "superchat_donations",
+              JSON.stringify(this.donations),
+            );
+            if (
+              document
+                .getElementById("leaderboardModal")
+                .classList.contains("active")
+            )
+              this.render();
+          }
+          getByPeriod(p) {
+            let now = new Date(),
+              cut = new Date(0);
+            if (p === "week") cut = new Date(now.setDate(now.getDate() - 7));
+            else if (p === "month")
+              cut = new Date(now.setMonth(now.getMonth() - 1));
+            return this.donations.filter((d) => new Date(d.date) >= cut);
+          }
+          getLeaderboard() {
+            let f = this.getByPeriod(this.period);
+            let t = {};
+            for (let d of f) {
+              if (!t[d.userId])
+                t[d.userId] = {
+                  userId: d.userId,
+                  userName: d.userName,
+                  total: 0,
+                  count: 0,
+                };
+              t[d.userId].total += d.amount;
+              t[d.userId].count++;
+            }
+            return Object.values(t)
+              .sort((a, b) => b.total - a.total)
+              .slice(0, 20);
+          }
+          async render() {
+            let list = document.getElementById("leaderboardList");
+            let lb = this.getLeaderboard();
+            if (!lb.length) {
+              list.innerHTML =
+                '<div style="text-align:center;padding:60px;"><i class="fas fa-chart-line" style="font-size:48px;color:rgba(255,255,255,0.2);"></i><p style="margin-top:16px;">Henüz bağış yok</p></div>';
+              return;
+            }
+            list.innerHTML = lb
+              .map(
+                (u, i) =>
+                  `<div class="leaderboard-item"><div style="width:50px; font-weight:bold;">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`}</div><div style="flex:1; display:flex; align-items:center; gap:12px;"><img src="${getDefaultAvatar(u.userName)}" style="width:44px;height:44px;border-radius:50%;"><span><strong>${escapeHtml(u.userName)}</strong><br><small style="color:rgba(255,255,255,0.5);">${u.count} bağış</small></span></div><div style="color:#2aab6e; font-weight:bold; font-size:18px;">${u.total}₺</div></div>`,
+              )
+              .join("");
+          }
+          async show() {
+            await this.load();
+            this.render();
+            document.getElementById("leaderboardModal").classList.add("active");
+            document.querySelectorAll(".filter-btn").forEach((btn) => {
+              btn.onclick = () => {
+                document
+                  .querySelectorAll(".filter-btn")
+                  .forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                this.period = btn.dataset.period;
+                this.render();
+              };
+            });
+          }
+        }
+        let leader = new Leaderboard();
+
+        // AUTH
+        let currentUser = null,
+          currentChat = null;
+        async function initAuth() {
+          let u = storage.getCurrentUser();
+          if (u) {
+            currentUser = u;
+            await storage.updateUser(u.id, {
+              online: true,
+              lastSeen: new Date(),
+            });
+            showMain();
+            updateUI();
+            await loadChats();
+          } else showAuth();
+        }
+        function showAuth() {
+          document.getElementById("authScreen").classList.add("active");
+          document.getElementById("appScreen").classList.remove("active");
+          document.getElementById("loadingScreen").classList.add("hide");
+        }
+        function showMain() {
+          document.getElementById("authScreen").classList.remove("active");
+          document.getElementById("appScreen").classList.add("active");
+          document.getElementById("loadingScreen").classList.add("hide");
+          updateUI();
+          loadChats();
+        }
+        async function login() {
+          let e = document.getElementById("loginEmail").value.trim(),
+            p = document.getElementById("loginPassword").value;
+          if (!e || !p) {
+            showToast("Lütfen tüm alanları doldurun", "error");
+            return;
+          }
+          let us = await storage.getUsers();
+          let u = us.find((u) => u.email === e || u.username === e);
+          if (!u) {
+            showToast("Kullanıcı bulunamadı", "error");
+            return;
+          }
+          if (u.password !== p) {
+            showToast("Şifre hatalı", "error");
+            return;
+          }
+          await storage.updateUser(u.id, {
+            online: true,
+            lastSeen: new Date(),
+          });
+          storage.setCurrentUser(u);
+          currentUser = u;
+          showToast(`Hoş geldiniz, ${u.fullname}!`, "success");
+          playSound("notification");
+          showMain();
+          updateUI();
+          await loadChats();
+        }
+        async function register() {
+          let fn = document.getElementById("regFullname").value.trim(),
+            un = document.getElementById("regUsername").value.trim(),
+            em = document.getElementById("regEmail").value.trim(),
+            ph = document.getElementById("regPhone").value.trim(),
+            pw = document.getElementById("regPassword").value,
+            cp = document.getElementById("regConfirmPassword").value;
+          if (!fn || !un || !em || !ph || !pw) {
+            showToast("Tüm alanları doldurun", "error");
+            return;
+          }
+          if (pw !== cp) {
+            showToast("Şifreler eşleşmiyor", "error");
+            return;
+          }
+          if (pw.length < 6) {
+            showToast("Şifre en az 6 karakter", "error");
+            return;
+          }
+          let us = await storage.getUsers();
+          if (us.find((u) => u.username === un)) {
+            showToast("Bu kullanıcı adı alınmış", "error");
+            return;
+          }
+          if (us.find((u) => u.email === em)) {
+            showToast("Bu e-posta adresi kayıtlı", "error");
+            return;
+          }
+          let nu = await storage.createUser({
+            fullname: fn,
+            username: un,
+            email: em,
+            phone: ph,
+            password: pw,
+          });
+          showToast("Hesap oluşturuldu! Giriş yapabilirsiniz", "success");
+          switchTab("login");
+          document.getElementById("loginEmail").value = em;
+        }
+        async function logout() {
+          if (currentUser)
+            await storage.updateUser(currentUser.id, {
+              online: false,
+              lastSeen: new Date(),
+            });
+          storage.clearSession();
+          currentUser = null;
+          currentChat = null;
+          showAuth();
+          showToast("Çıkış yapıldı", "success");
+        }
+        function switchTab(t) {
+          let lf = document.getElementById("loginForm"),
+            rf = document.getElementById("registerForm"),
+            tabs = document.querySelectorAll(".tab-btn");
+          if (t === "login") {
+            lf.classList.add("active");
+            rf.classList.remove("active");
+            tabs[0].classList.add("active");
+            tabs[1].classList.remove("active");
+          } else {
+            lf.classList.remove("active");
+            rf.classList.add("active");
+            tabs[0].classList.remove("active");
+            tabs[1].classList.add("active");
+          }
+        }
+        function updateUI() {
+          if (!currentUser) return;
+          document.getElementById("userName").textContent =
+            currentUser.fullname;
+          document.getElementById("userAvatar").src =
+            currentUser.avatar || getDefaultAvatar(currentUser.fullname);
+          document.getElementById("settingsAvatar").src =
+            currentUser.avatar || getDefaultAvatar(currentUser.fullname);
+          document.getElementById("settingsFullname").value =
+            currentUser.fullname;
+          document.getElementById("settingsUsername").value =
+            currentUser.username;
+          document.getElementById("settingsEmail").value = currentUser.email;
+          document.getElementById("settingsBio").value = currentUser.bio || "";
+        }
+        async function updateProfile() {
+          let u = {
+            fullname: document.getElementById("settingsFullname").value,
+            username: document.getElementById("settingsUsername").value,
+            email: document.getElementById("settingsEmail").value,
+            bio: document.getElementById("settingsBio").value,
+          };
+          let upd = await storage.updateUser(currentUser.id, u);
+          storage.setCurrentUser(upd);
+          currentUser = upd;
+          updateUI();
+          closeModal(document.getElementById("settingsModal"));
+          showToast("Profil güncellendi", "success");
+          await loadChats();
+        }
+        async function changeAvatar() {
+          let inp = document.createElement("input");
+          inp.type = "file";
+          inp.accept = "image/*";
+          inp.onchange = async (e) => {
+            let f = e.target.files[0];
+            if (f && f.size < 5 * 1024 * 1024) {
+              let b64 = await blobToBase64(f);
+              let upd = await storage.updateUser(currentUser.id, {
+                avatar: b64,
+              });
+              storage.setCurrentUser(upd);
+              currentUser = upd;
+              updateUI();
+              showToast("Profil fotoğrafı güncellendi", "success");
+            } else {
+              showToast("Dosya boyutu 5MB'dan küçük olmalı", "error");
+            }
+          };
+          inp.click();
+        }
+        function saveSettings() {
+          let s = {
+            soundEnabled: document.getElementById("soundToggle").checked,
+            notificationsEnabled:
+              document.getElementById("notifToggle").checked,
+            theme: document.getElementById("darkToggle").checked
+              ? "dark"
+              : "light",
+          };
+          storage.saveSettings(s);
+          if (s.theme === "dark") document.body.style.background = "#0a0c10";
+          else document.body.style.background = "#fff";
+          showToast("Ayarlar kaydedildi", "success");
+        }
+        function loadTheme() {
+          let s = storage.getSettings();
+          document.getElementById("soundToggle").checked =
+            s.soundEnabled !== false;
+          document.getElementById("notifToggle").checked =
+            s.notificationsEnabled !== false;
+          document.getElementById("darkToggle").checked = s.theme === "dark";
+        }
+        function closeModal(m) {
+          if (m) m.classList.remove("active");
+        }
+
+        // CHAT
+        async function loadChats() {
+          if (!currentUser) return;
+          let chats = await storage.getChats();
+          let uc = chats.filter((c) => c.participants.includes(currentUser.id));
+          uc.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+          renderChats(uc);
+        }
+        async function renderChats(chats) {
+          let cont = document.getElementById("chatsList");
+          if (!chats.length) {
+            cont.innerHTML =
+              '<div style="text-align:center;padding:60px;"><i class="fas fa-comments" style="font-size:64px;color:rgba(255,255,255,0.1);"></i><p style="margin-top:16px;">Henüz sohbet yok</p></div>';
+            return;
+          }
+          let items = [];
+          for (let c of chats) {
+            let name = c.name,
+              avatar = null;
+            if (c.type !== "group") {
+              let oth = c.participants.find((id) => id !== currentUser.id);
+              let o = await storage.getUserById(oth);
+              if (o) {
+                name = o.fullname;
+                avatar = o.avatar;
+              }
+            }
+            let msgs = await storage.getChatMessages(c.id);
+            let last = msgs[msgs.length - 1];
+            let unread = msgs.filter(
+              (m) => m.senderId !== currentUser.id && !m.read,
+            ).length;
+            let prev = "Henüz mesaj yok";
+            if (last) {
+              let p = last.senderId === currentUser.id ? "Sen: " : "";
+              if (last.type === "text")
+                prev = p + (last.text || "").substring(0, 50);
+              else if (last.type === "image") prev = p + "📷 Fotoğraf";
+              else prev = p + "📎 Dosya";
+            }
+            items.push(
+              `<div class="chat-item ${currentChat?.id === c.id ? "active" : ""}" data-chat-id="${c.id}">${avatar ? `<img class="chat-avatar" src="${avatar}">` : `<div class="chat-avatar-placeholder">${name.charAt(0)}</div>`}<div class="chat-info"><div class="chat-row"><span class="chat-name">${escapeHtml(name)}</span><span class="chat-time">${last ? formatTime(last.timestamp) : ""}</span></div><div class="chat-preview">${escapeHtml(prev)}</div></div>${unread ? `<div class="unread-badge">${unread}</div>` : ""}</div>`,
+            );
+          }
+          cont.innerHTML = items.join("");
+          document.querySelectorAll(".chat-item").forEach((el) => {
+            el.addEventListener("click", () => selectChat(el.dataset.chatId));
+          });
+        }
+        async function selectChat(id) {
+          currentChat = await storage.getChatById(id);
+          if (!currentChat) return;
+          document.getElementById("emptyState").style.display = "none";
+          document.getElementById("chatContainer").style.display = "flex";
+          document.getElementById("infoPanel").style.display = "none";
+          await updateChatHeader();
+          await loadMessages();
+          document.querySelectorAll(".chat-item").forEach((el) => {
+            el.classList.toggle("active", el.dataset.chatId === id);
+          });
+        }
+        async function updateChatHeader() {
+          if (!currentChat) return;
+          let name = currentChat.name,
+            avatar = null,
+            status = "Çevrimiçi";
+          if (currentChat.type !== "group") {
+            let oth = currentChat.participants.find(
+              (id) => id !== currentUser.id,
+            );
+            let o = await storage.getUserById(oth);
+            if (o) {
+              name = o.fullname;
+              avatar = o.avatar;
+              status = o.online
+                ? "Çevrimiçi"
+                : `Son görülme: ${formatTime(o.lastSeen)}`;
+            }
+          }
+          document.getElementById("chatTitle").textContent = name;
+          document.getElementById("chatAvatar").src =
+            avatar || getDefaultAvatar(name);
+          document.getElementById("chatStatus").textContent = status;
+        }
+        async function loadMessages() {
+          if (!currentChat) return;
+          let msgs = await storage.getChatMessages(currentChat.id);
+          let cont = document.getElementById("messagesList");
+          cont.innerHTML = msgs.map((m) => renderMsg(m)).join("");
+          let unread = msgs.filter(
+            (m) => m.senderId !== currentUser.id && !m.read,
+          );
+          for (let m of unread) {
+            m.read = true;
+            await storage.addMessage(currentChat.id, m);
+          }
+          scrollToBottom(document.getElementById("messagesArea"));
+        }
+        function renderMsg(m) {
+          let isOwn = m.senderId === currentUser.id;
+          let content = "";
+          if (m.type === "text")
+            content = `<div class="message-text">${escapeHtml(m.text)}</div>`;
+          else if (m.type === "image")
+            content = `<img src="${m.fileData}" class="message-image" onclick="viewImage('${m.fileData}')">`;
+          else if (m.type === "donation")
+            content = `<div class="message-text">🎁 <strong>${escapeHtml(m.donorName)}</strong> <strong style="color:#2aab6e;">${m.amount} ₺</strong> bağış yaptı!${m.message ? `<br><em>"${escapeHtml(m.message)}"</em>` : ""}</div>`;
+          else
+            content = `<div class="message-text">📎 ${escapeHtml(m.fileName || "Dosya")}</div>`;
+          return `<div class="message ${isOwn ? "own" : "other"}"><div class="message-bubble">${content}<div class="message-meta">${formatTime(m.timestamp)}${isOwn ? ' <i class="fas fa-check-double"></i>' : ""}</div></div></div>`;
+        }
+        async function sendMessage() {
+          let inp = document.getElementById("messageInput");
+          let txt = inp.value.trim();
+          if (!txt || !currentChat) return;
+          let msg = {
+            id: generateId(),
+            senderId: currentUser.id,
+            chatId: currentChat.id,
+            type: "text",
+            text: txt,
+            timestamp: new Date(),
+            read: false,
+          };
+          await storage.addMessage(currentChat.id, msg);
+          inp.value = "";
+          await loadMessages();
+          await loadChats();
+          playSound("message");
+          game.handleMessage();
+        }
+        async function startPrivateChat(uid) {
+          let t = await storage.getUserById(uid);
+          if (!t) return;
+          let chats = await storage.getChats();
+          let exist = chats.find(
+            (c) =>
+              c.type === "private" &&
+              c.participants.includes(currentUser.id) &&
+              c.participants.includes(uid),
+          );
+          if (!exist)
+            exist = await storage.createChat({
+              type: "private",
+              participants: [currentUser.id, uid],
+            });
+          closeModal(document.getElementById("newChatModal"));
+          selectChat(exist.id);
+        }
+        async function openNewChat() {
+          let m = document.getElementById("newChatModal");
+          let us = await storage.getUsers();
+          let others = us.filter((u) => u.id !== currentUser.id);
+          let list = document.getElementById("usersList");
+          list.innerHTML = others
+            .map(
+              (u) =>
+                `<div class="user-item" onclick="startPrivateChat('${u.id}')"><img src="${u.avatar || getDefaultAvatar(u.fullname)}" class="avatar-md"><div><strong>${escapeHtml(u.fullname)}</strong><br><small style="color:rgba(255,255,255,0.5);">@${escapeHtml(u.username)}</small></div></div>`,
+            )
+            .join("");
+          document.getElementById("searchUsers").oninput = (e) => {
+            let t = e.target.value.toLowerCase();
+            let f = others.filter(
+              (u) =>
+                u.fullname.toLowerCase().includes(t) ||
+                u.username.toLowerCase().includes(t),
+            );
+            list.innerHTML = f
+              .map(
+                (u) =>
+                  `<div class="user-item" onclick="startPrivateChat('${u.id}')"><img src="${u.avatar || getDefaultAvatar(u.fullname)}" class="avatar-md"><div><strong>${escapeHtml(u.fullname)}</strong><br><small>@${escapeHtml(u.username)}</small></div></div>`,
+              )
+              .join("");
+          };
+          m.classList.add("active");
+        }
+        function openSettings() {
+          document.getElementById("settingsModal").classList.add("active");
+        }
+        async function openDonation() {
+          let m = document.getElementById("donationModal");
+          m.classList.add("active");
+          document
+            .querySelectorAll(".donation-amounts button")
+            .forEach((btn) => {
+              btn.onclick = () => {
+                document.getElementById("customAmount").value =
+                  btn.dataset.amount;
+              };
+            });
+          document.getElementById("confirmDonation").onclick = async () => {
+            let amt = parseInt(document.getElementById("customAmount").value);
+            if (isNaN(amt) || amt < 10) {
+              showToast("En az 10₺ bağış yapabilirsiniz", "error");
+              return;
+            }
+            let msg = document.getElementById("donationMsg").value;
+            let don = {
+              id: generateId(),
+              userId: currentUser.id,
+              userName: currentUser.fullname,
+              amount: amt,
+              message: msg,
+              date: new Date().toISOString(),
+            };
+            await storage.addDonation(don);
+            await game.handleDonation(don);
+            await leader.addDonation(don);
+            anim.showDonation(msg, amt, currentUser.fullname);
+            showToast(`${amt}₺ bağışınız için teşekkürler! ❤️`, "success");
+            closeModal(m);
+            document.getElementById("customAmount").value = "";
+            document.getElementById("donationMsg").value = "";
+          };
+        }
+        async function openInfo() {
+          let p = document.getElementById("infoPanel");
+          document.getElementById("panelContent").innerHTML =
+            `<div style="text-align:center;"><img src="${document.getElementById("chatAvatar").src}" class="avatar" style="width:100px;height:100px;"><h3 style="margin-top:16px;">${document.getElementById("chatTitle").textContent}</h3><p style="color:rgba(255,255,255,0.5); margin:8px 0 24px;">${document.getElementById("chatStatus").textContent}</p><button class="btn-primary" onclick="clearChat()" style="background:#ff5252;">Sohbeti Temizle</button></div>`;
+          p.style.display = "flex";
+        }
+        async function clearChat() {
+          if (
+            !currentChat ||
+            !confirm("Sohbeti temizlemek istediğinize emin misiniz?")
+          )
+            return;
+          let msgs = JSON.parse(
+            localStorage.getItem("superchat_messages") || "{}",
+          );
+          delete msgs[currentChat.id];
+          localStorage.setItem("superchat_messages", JSON.stringify(msgs));
+          await loadMessages();
+          showToast("Sohbet temizlendi", "success");
+        }
+        function viewImage(src) {
+          let v = document.createElement("div");
+          v.style.cssText =
+            "position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:10000;display:flex;align-items:center;justify-content:center;cursor:pointer;";
+          v.innerHTML = `<button style="position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.1);border:none;border-radius:50%;width:44px;height:44px;font-size:24px;color:white;cursor:pointer;">&times;</button><img src="${src}" style="max-width:90%;max-height:90%;border-radius:20px;">`;
+          v.onclick = (e) => {
+            if (e.target === v) v.remove();
+          };
+          v.querySelector("button").onclick = () => v.remove();
+          document.body.appendChild(v);
+        }
+        function filterChats() {
+          let t = document.getElementById("searchChats").value.toLowerCase();
+          document.querySelectorAll(".chat-item").forEach((el) => {
+            let n =
+              el.querySelector(".chat-name")?.textContent.toLowerCase() || "";
+            el.style.display = n.includes(t) ? "flex" : "none";
+          });
+        }
+        function setupEmoji() {
+          let emojis = [
+            "😀",
+            "😂",
+            "😍",
+            "🥰",
+            "😎",
+            "😢",
+            "😡",
+            "👍",
+            "❤️",
+            "🎉",
+            "🔥",
+            "💀",
+            "👋",
+            "🙏",
+            "💯",
+            "✨",
+            "⭐",
+            "🍕",
+            "🎸",
+            "⚽",
+          ];
+          let picker = document.getElementById("emojiPicker");
+          picker.style.display = "grid";
+          picker.innerHTML = emojis
+            .map(
+              (e) =>
+                `<button style="width:36px;height:36px;font-size:22px;background:none;border:none;cursor:pointer;border-radius:12px;">${e}</button>`,
+            )
+            .join("");
+          picker.querySelectorAll("button").forEach((btn) => {
+            btn.onclick = () => {
+              let inp = document.getElementById("messageInput");
+              inp.value += btn.textContent;
+              picker.style.display = "none";
+              inp.focus();
+            };
+          });
+        }
+        function setupAttach() {
+          document.getElementById("attachBtn").onclick = () => {
+            let m = document.getElementById("attachMenu");
+            m.style.display = m.style.display === "none" ? "block" : "none";
+          };
+          document.querySelectorAll("#attachMenu button").forEach((btn) => {
+            btn.onclick = () => {
+              sendFile(btn.dataset.type);
+              document.getElementById("attachMenu").style.display = "none";
+            };
+          });
+        }
+        async function sendFile(t) {
+          let inp = document.createElement("input");
+          inp.type = "file";
+          if (t === "image") inp.accept = "image/*";
+          inp.onchange = async (e) => {
+            let f = e.target.files[0];
+            if (!f || !currentChat) return;
+            let b64 = await blobToBase64(f);
+            let msg = {
+              id: generateId(),
+              senderId: currentUser.id,
+              chatId: currentChat.id,
+              type: t === "image" ? "image" : "file",
+              fileData: b64,
+              fileName: f.name,
+              timestamp: new Date(),
+              read: false,
+            };
+            await storage.addMessage(currentChat.id, msg);
+            await loadMessages();
+            await loadChats();
+            playSound("message");
+          };
+          inp.click();
+        }
+        function sendLocation() {
+          if (!currentChat) return;
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              async (pos) => {
+                let msg = {
+                  id: generateId(),
+                  senderId: currentUser.id,
+                  chatId: currentChat.id,
+                  type: "location",
+                  location: {
+                    lat: pos.coords.latitude,
+                    lng: pos.coords.longitude,
+                  },
+                  timestamp: new Date(),
+                  read: false,
+                };
+                await storage.addMessage(currentChat.id, msg);
+                await loadMessages();
+              },
+              () => showToast("Konum alınamadı", "error"),
+            );
+          } else {
+            showToast("Konum desteği yok", "error");
+          }
+        }
+
+        // INIT
+        document.addEventListener("DOMContentLoaded", () => {
+          createParticles();
+          loadTheme();
+          setupEmoji();
+          setupAttach();
+          document.getElementById("loginBtn")?.addEventListener("click", login);
+          document
+            .getElementById("registerBtn")
+            ?.addEventListener("click", register);
+          document
+            .getElementById("logoutBtn")
+            ?.addEventListener("click", logout);
+          document
+            .getElementById("saveProfileBtn")
+            ?.addEventListener("click", updateProfile);
+          document
+            .getElementById("changeAvatarBtn")
+            ?.addEventListener("click", changeAvatar);
+          document.querySelectorAll(".tab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+          });
+          document
+            .getElementById("forgotPassword")
+            ?.addEventListener("click", () =>
+              showToast(
+                "Şifre sıfırlama bağlantısı e-posta adresinize gönderildi",
+                "success",
+              ),
+            );
+          document
+            .getElementById("newChatBtn")
+            ?.addEventListener("click", openNewChat);
+          document
+            .getElementById("emptyNewChat")
+            ?.addEventListener("click", openNewChat);
+          document
+            .getElementById("settingsBtn")
+            ?.addEventListener("click", openSettings);
+          document
+            .getElementById("donationBtn")
+            ?.addEventListener("click", openDonation);
+          document
+            .getElementById("leaderboardBtn")
+            ?.addEventListener("click", () => leader.show());
+          document
+            .getElementById("infoBtn")
+            ?.addEventListener("click", openInfo);
+          document
+            .getElementById("closePanel")
+            ?.addEventListener(
+              "click",
+              () =>
+                (document.getElementById("infoPanel").style.display = "none"),
+            );
+          document.getElementById("menuBtn")?.addEventListener("click", () => {
+            let m = document.createElement("div");
+            m.style.cssText =
+              "position:absolute;background:#111317;border-radius:20px;padding:8px;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);";
+            m.innerHTML =
+              '<div onclick="clearChat()" style="padding:12px 24px;cursor:pointer;border-radius:12px;"><i class="fas fa-trash"></i> Sohbeti Temizle</div>';
+            let r = document.getElementById("menuBtn").getBoundingClientRect();
+            m.style.top = `${r.bottom + 8}px`;
+            m.style.right = `${window.innerWidth - r.right}px`;
+            document.body.appendChild(m);
+            document.addEventListener("click", () => m.remove(), {
+              once: true,
+            });
+          });
+          document
+            .getElementById("sendBtn")
+            ?.addEventListener("click", sendMessage);
+          document
+            .getElementById("messageInput")
+            ?.addEventListener("keypress", (e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+              }
+            });
+          document.getElementById("emojiBtn")?.addEventListener("click", () => {
+            let p = document.getElementById("emojiPicker");
+            p.style.display = p.style.display === "none" ? "grid" : "none";
+          });
+          document
+            .getElementById("searchChats")
+            ?.addEventListener("input", filterChats);
+          document
+            .getElementById("viewBadgesBtn")
+            ?.addEventListener("click", () => game.showBadgesModal());
+          document
+            .getElementById("exportBackupBtn")
+            ?.addEventListener("click", async () => {
+              let d = {
+                users: await storage.getUsers(),
+                chats: await storage.getChats(),
+                messages: JSON.parse(
+                  localStorage.getItem("superchat_messages") || "{}",
+                ),
+                donations: await storage.getDonations(),
+              };
+              let a = document.createElement("a");
+              a.href = URL.createObjectURL(
+                new Blob([JSON.stringify(d, null, 2)], {
+                  type: "application/json",
+                }),
+              );
+              a.download = `superchat_backup_${new Date().toISOString().slice(0, 19)}.json`;
+              a.click();
+              showToast("Yedek alındı", "success");
+            });
+          document
+            .getElementById("importBackupBtn")
+            ?.addEventListener("click", () => {
+              let inp = document.createElement("input");
+              inp.type = "file";
+              inp.accept = ".json";
+              inp.onchange = async (e) => {
+                let f = e.target.files[0];
+                if (!f) return;
+                let t = await f.text();
+                let d = JSON.parse(t);
+                if (
+                  confirm(
+                    "Mevcut tüm veriler silinecektir. Devam etmek istiyor musunuz?",
+                  )
+                ) {
+                  if (d.users)
+                    localStorage.setItem(
+                      "superchat_users",
+                      JSON.stringify(d.users),
+                    );
+                  if (d.chats)
+                    localStorage.setItem(
+                      "superchat_chats",
+                      JSON.stringify(d.chats),
+                    );
+                  if (d.messages)
+                    localStorage.setItem(
+                      "superchat_messages",
+                      JSON.stringify(d.messages),
+                    );
+                  if (d.donations)
+                    localStorage.setItem(
+                      "superchat_donations",
+                      JSON.stringify(d.donations),
+                    );
+                  showToast(
+                    "Veriler geri yüklendi, sayfa yenileniyor...",
+                    "success",
+                  );
+                  setTimeout(() => location.reload(), 1500);
+                }
+              };
+              inp.click();
+            });
+          document
+            .getElementById("darkToggle")
+            ?.addEventListener("change", () => {
+              let t = document.getElementById("darkToggle").checked
+                ? "dark"
+                : "light";
+              document.body.style.background =
+                t === "dark" ? "#0a0c10" : "#fff";
+            });
+          document.addEventListener("click", (e) => {
+            if (!e.target.closest("#emojiBtn"))
+              document.getElementById("emojiPicker").style.display = "none";
+            if (!e.target.closest("#attachBtn"))
+              document.getElementById("attachMenu").style.display = "none";
+          });
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+              document
+                .querySelectorAll(".modal.active")
+                .forEach((m) => m.classList.remove("active"));
+              document.getElementById("infoPanel").style.display = "none";
+              document.getElementById("sidebar").classList.remove("open");
+            }
+          });
+          let mobileBtn = document.createElement("button");
+          mobileBtn.className = "icon-btn";
+          mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+          mobileBtn.style.display = "none";
+          mobileBtn.onclick = () =>
+            document.getElementById("sidebar").classList.toggle("open");
+          if (window.innerWidth <= 768) {
+            mobileBtn.style.display = "flex";
+            document
+              .querySelector(".chat-header .chat-header-info")
+              ?.prepend(mobileBtn);
+          }
+          window.startPrivateChat = startPrivateChat;
+          window.viewImage = viewImage;
+          window.clearChat = clearChat;
+          window.sendFile = sendFile;
+          window.sendLocation = sendLocation;
+          setTimeout(() => {
+            document.getElementById("loadingScreen").classList.add("hide");
+          }, 2000);
+          initAuth();
+        });
+      })();
+    </script>
   </body>
 </html>

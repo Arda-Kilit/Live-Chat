@@ -1,0 +1,55 @@
+[data-theme="telegram"] {
+  --bg-primary: #0e1621;
+  --bg-secondary: #17212b;
+  --bg-surface: #182533;
+  --bg-message-own: #2b5278;
+  --bg-message-other: #182533;
+  --accent: #2aab6e;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  --border: rgba(255, 255, 255, 0.05);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.sidebar {
+  background: var(--bg-secondary);
+}
+
+.chat-area {
+  background: var(--bg-primary);
+}
+
+.chat-header,
+.input-area {
+  background: rgba(23, 33, 43, 0.95);
+}
+
+.message.own .message-content {
+  background: var(--bg-message-own);
+}
+
+.message.other .message-content {
+  background: var(--bg-message-other);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1e8a58;
+}
+
+.accent-color {
+  color: var(--accent);
+}
+
+.unread-badge {
+  background: var(--accent);
+}

@@ -1,118 +1,312 @@
-// ========================================
-// CHAT FUNCTIONALITY - SuperChat
-// ========================================
-
 let currentChat = null;
-let currentReplyTo = null;
-let typingTimeout = null;
-let currentReactionMessage = null;
-let mediaRecorder = null;
-let audioChunks = [];
-let messagePollingInterval = null;
 
-/**
- * Load all chats for current user
- */
 async function loadChats() {
     const user = storage.getCurrentUser();
     if (!user) return;
 
     const chats = await storage.getChats();
-    const userChats = chats.filter(chat => chat.participants.includes(user.id));
+    const userChats = chats.filter(c => c.participants.includes(user.id));
+    userChats.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
 
-    userChats.sort((a, b) => {
-        return new Date(b.updatedAt) - new Date(a.updatedAt);
-    });
-
-    renderChatsList(userChats);
+    renderChatList(userChats);
 }
 
-/**
- * Render chats list (sync version for display)
- */
-function renderChatsList(chats) {
-    const container = document.getElementById('chatsContainer');
+async function renderChatList(chats) {
+    const container = document.getElementById('chatsList');
     const user = storage.getCurrentUser();
 
     if (!chats.length) {
-        container.innerHTML = `
-            <div class="empty-state-component">
-                <div class="empty-state-icon"><i class="fas fa-comments"></i></div>
-                <div class="empty-state-title">Henüz sohbet yok</div>
-                <div class="empty-state-description">Yeni bir sohbet başlatın</div>
-                <button class="btn-secondary" id="emptyNewChatBtn">
-                    <i class="fas fa-plus"></i> Yeni Sohbet
-                </button>
-            </div>
-        `;
-
-        const emptyBtn = document.getElementById('emptyNewChatBtn');
-        if (emptyBtn) emptyBtn.addEventListener('click', openNewChatModal);
+        container.innerHTML = '<div class="empty-chats"><i class="fas fa-comments"></i><p>Sohbet yok</p></div>';
         return;
     }
 
-    container.innerHTML = chats.map(chat => {
-        const isGroup = chat.type === 'group';
-        let chatName = chat.name;
-        let chatAvatar = null;
-        let unreadCount = 0;
-        let lastMessage = null;
+    const items = [];
+    for (const chat of chats) {
+        let name = chat.name;
+        let avatar = null;
 
-        if (!isGroup) {
-            const otherUserId = chat.participants.find(id => id !== user.id);
-            // Senkron versiyon kullan (localStorage'dan)
-            const otherUser = storage.getUserByIdSync ? storage.getUserByIdSync(otherUserId) : null;
-            if (otherUser) {
-                chatName = otherUser.fullname;
-                chatAvatar = otherUser.avatar;
+        if (chat.type !== 'group') {
+            const otherId = chat.participants.find(id => id !== user.id);
+            const other = await storage.getUserById(otherId);
+            if (other) {
+                name = other.fullname;
+                avatar = other.avatar;
             }
         }
 
-        // Senkron mesajları al
-        const messages = storage.getChatMessagesSync ? storage.getChatMessagesSync(chat.id) : [];
-        lastMessage = messages[messages.length - 1];
-        unreadCount = messages.filter(m => m.senderId !== user.id && !m.read).length;
+        const messages = await storage.getChatMessages(chat.id);
+        const lastMsg = messages[messages.length - 1];
+        const unread = messages.filter(m => m.senderId !== user.id && !m.read).length;
 
         let preview = 'Henüz mesaj yok';
-        if (lastMessage) {
-            const prefix = lastMessage.senderId === user.id ? 'Sen: ' : '';
-            if (lastMessage.type === 'text') {
-                preview = prefix + escapeHtml(lastMessage.text.substring(0, 50));
-            } else if (lastMessage.type === 'image') {
-                preview = prefix + '📷 Fotoğraf';
-            } else if (lastMessage.type === 'voice') {
-                preview = prefix + '🎤 Sesli mesaj';
-            } else if (lastMessage.type === 'file') {
-                preview = prefix + '📎 Dosya';
-            } else if (lastMessage.type === 'location') {
-                preview = prefix + '📍 Konum';
-            } else if (lastMessage.type === 'contact') {
-                preview = prefix + '👤 Kişi';
-            }
+        if (lastMsg) {
+            const prefix = lastMsg.senderId === user.id ? 'Sen: ' : '';
+            if (lastMsg.type === 'text') preview = prefix + (lastMsg.text || '').substring(0, 50);
+            else if (lastMsg.type === 'image') preview = prefix + '📷 Fotoğraf';
+            else if (lastMsg.type === 'donation') preview = prefix + '🎁 Bağış';
+            else preview = prefix + '📎 Dosya';
         }
 
-        return `
-            <div class="chat-item ${currentChat?.id === chat.id ? 'active' : ''}" data-chat-id="${chat.id}" role="button" tabindex="0">
-                ${chatAvatar ?
-                `<img class="chat-avatar" src="${chatAvatar}" alt="${escapeHtml(chatName)} avatarı">` :
-                `<div class="chat-avatar-placeholder">${isGroup ? '👥' : chatName.charAt(0).toUpperCase()}</div>`
-            }
+        items.push(`
+            <div class="chat-item ${currentChat?.id === chat.id ? 'active' : ''}" data-chat-id="${chat.id}">
+                ${avatar ? `<img class="chat-avatar" src="${avatar}">` : `<div class="chat-avatar-placeholder">${name.charAt(0)}</div>`}
                 <div class="chat-details">
-                    <div class="chat-header-line">
-                        <span class="chat-name">${escapeHtml(chatName)}</span>
-                        <span class="chat-time">${lastMessage ? formatTime(lastMessage.timestamp) : ''}</span>
+                    <div class="chat-row">
+                        <span class="chat-name">${escapeHtml(name)}</span>
+                        <span class="chat-time">${lastMsg ? formatTime(lastMsg.timestamp) : ''}</span>
                     </div>
-                    <div class="chat-preview">${preview}</div>
+                    <div class="chat-preview">${escapeHtml(preview)}</div>
                 </div>
-                ${unreadCount > 0 ? `<div class="unread-badge">${unreadCount}</div>` : ''}
+                ${unread ? `<div class="unread-badge">${unread}</div>` : ''}
             </div>
-        `;
-    }).join('');
+        `);
+    }
 
-    // Add click handlers
-    document.querySelectorAll('.chat-item').forEach(item => {
-        item.addEventListener('click', () => selectChat(item.getAttribute('data-chat-id')));
+    container.innerHTML = items.join('');
+    document.querySelectorAll('.chat-item').forEach(el => {
+        el.addEventListener('click', () => selectChat(el.dataset.chatId));
     });
 }
 
-// ... rest of chat.js functions (all need to be async where storage is called)
+async function selectChat(chatId) {
+    currentChat = await storage.getChatById(chatId);
+    if (!currentChat) return;
+
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('chatContainer').style.display = 'flex';
+    document.getElementById('infoPanel').style.display = 'none';
+
+    await updateChatHeader();
+    await loadMessages();
+
+    document.querySelectorAll('.chat-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.chatId === chatId);
+    });
+}
+
+async function updateChatHeader() {
+    if (!currentChat) return;
+
+    const user = storage.getCurrentUser();
+    let name = currentChat.name;
+    let avatar = null;
+    let status = 'Çevrimiçi';
+
+    if (currentChat.type !== 'group') {
+        const otherId = currentChat.participants.find(id => id !== user.id);
+        const other = await storage.getUserById(otherId);
+        if (other) {
+            name = other.fullname;
+            avatar = other.avatar;
+            status = other.online ? 'Çevrimiçi' : `Son görülme: ${formatTime(other.lastSeen)}`;
+        }
+    }
+
+    document.getElementById('chatTitle').textContent = name;
+    document.getElementById('chatAvatar').src = avatar || getDefaultAvatar(name);
+    document.getElementById('chatStatus').textContent = status;
+}
+
+async function loadMessages() {
+    if (!currentChat) return;
+
+    const messages = await storage.getChatMessages(currentChat.id);
+    const user = storage.getCurrentUser();
+
+    const container = document.getElementById('messagesList');
+    container.innerHTML = messages.map(msg => renderMessage(msg, user.id)).join('');
+
+    // Mark as read
+    const unread = messages.filter(m => m.senderId !== user.id && !m.read);
+    for (const msg of unread) {
+        msg.read = true;
+        await storage.addMessage(currentChat.id, msg);
+    }
+
+    scrollToBottom(document.getElementById('messagesArea'));
+}
+
+function renderMessage(msg, userId) {
+    const isOwn = msg.senderId === userId;
+    let content = '';
+
+    if (msg.type === 'text') {
+        content = `<div class="message-text">${escapeHtml(msg.text)}</div>`;
+    } else if (msg.type === 'image') {
+        content = `<img src="${msg.fileData}" class="message-image" onclick="viewImage('${msg.fileData}')">`;
+    } else if (msg.type === 'donation') {
+        content = `
+            <div class="message-text">
+                🎁 <strong>${escapeHtml(msg.donorName)}</strong> <strong style="color:#2aab6e;">${msg.amount} ₺</strong> bağış yaptı!
+                ${msg.message ? `<br><em>"${escapeHtml(msg.message)}"</em>` : ''}
+            </div>
+        `;
+    } else {
+        content = `<div class="message-text">📎 ${escapeHtml(msg.fileName || 'Dosya')}</div>`;
+    }
+
+    return `
+        <div class="message ${isOwn ? 'own' : 'other'}">
+            <div class="message-content">
+                ${content}
+                <div class="message-meta">
+                    ${formatTime(msg.timestamp)}
+                    ${isOwn ? '<i class="fas fa-check-double"></i>' : ''}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+async function sendMessage() {
+    const input = document.getElementById('messageInput');
+    const text = input.value.trim();
+    if (!text || !currentChat) return;
+
+    const user = storage.getCurrentUser();
+    const message = {
+        id: generateId(),
+        senderId: user.id,
+        chatId: currentChat.id,
+        type: 'text',
+        text: text,
+        timestamp: new Date(),
+        read: false
+    };
+
+    await storage.addMessage(currentChat.id, message);
+    input.value = '';
+    await loadMessages();
+    await loadChats();
+    playSound('message');
+
+    if (window.gamificationManager) gamificationManager.handleMessage();
+}
+
+async function startPrivateChat(userId) {
+    const user = storage.getCurrentUser();
+    const target = await storage.getUserById(userId);
+    if (!target) return;
+
+    let chat = (await storage.getChats()).find(c =>
+        c.type === 'private' && c.participants.includes(user.id) && c.participants.includes(userId)
+    );
+
+    if (!chat) {
+        chat = await storage.createChat({
+            type: 'private',
+            participants: [user.id, userId]
+        });
+    }
+
+    closeModal(document.getElementById('newChatModal'));
+    selectChat(chat.id);
+}
+
+async function sendFile(type) {
+    const input = document.createElement('input');
+    input.type = 'file';
+    if (type === 'image') input.accept = 'image/*';
+
+    input.onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file || !currentChat) return;
+
+        const base64 = await blobToBase64(file);
+        const user = storage.getCurrentUser();
+        const message = {
+            id: generateId(),
+            senderId: user.id,
+            chatId: currentChat.id,
+            type: type === 'image' ? 'image' : 'file',
+            fileData: base64,
+            fileName: file.name,
+            timestamp: new Date(),
+            read: false
+        };
+
+        await storage.addMessage(currentChat.id, message);
+        await loadMessages();
+        await loadChats();
+        playSound('message');
+    };
+
+    input.click();
+}
+
+function sendLocation() {
+    if (!currentChat) return;
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(async (pos) => {
+            const user = storage.getCurrentUser();
+            const message = {
+                id: generateId(),
+                senderId: user.id,
+                chatId: currentChat.id,
+                type: 'location',
+                location: { lat: pos.coords.latitude, lng: pos.coords.longitude },
+                timestamp: new Date(),
+                read: false
+            };
+            await storage.addMessage(currentChat.id, message);
+            await loadMessages();
+        }, () => showToast('Konum alınamadı', 'error'));
+    } else {
+        showToast('Konum desteği yok', 'error');
+    }
+}
+
+function viewImage(src) {
+    const viewer = document.createElement('div');
+    viewer.className = 'image-viewer';
+    viewer.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:10000;display:flex;align-items:center;justify-content:center;cursor:pointer';
+    viewer.innerHTML = `<button style="position:absolute;top:20px;right:20px;background:white;border:none;border-radius:50%;width:40px;height:40px;font-size:20px;">&times;</button><img src="${src}" style="max-width:90%;max-height:90%;">`;
+    viewer.onclick = (e) => { if (e.target === viewer) viewer.remove(); };
+    viewer.querySelector('button').onclick = () => viewer.remove();
+    document.body.appendChild(viewer);
+}
+
+function filterChats() {
+    const term = document.getElementById('searchChats').value.toLowerCase();
+    document.querySelectorAll('.chat-item').forEach(item => {
+        const name = item.querySelector('.chat-name')?.textContent.toLowerCase() || '';
+        item.style.display = name.includes(term) ? 'flex' : 'none';
+    });
+}
+
+// Event Listeners
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('sendBtn')?.addEventListener('click', sendMessage);
+    document.getElementById('messageInput')?.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+    document.getElementById('newChatBtn')?.addEventListener('click', openNewChatModal);
+    document.getElementById('emptyNewChat')?.addEventListener('click', openNewChatModal);
+    document.getElementById('searchChats')?.addEventListener('input', filterChats);
+    document.getElementById('attachBtn')?.addEventListener('click', () => {
+        const menu = document.getElementById('attachMenu');
+        menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('emojiBtn')?.addEventListener('click', () => {
+        const picker = document.getElementById('emojiPicker');
+        picker.style.display = picker.style.display === 'none' ? 'grid' : 'none';
+    });
+    document.querySelectorAll('#attachMenu button').forEach(btn => {
+        btn.addEventListener('click', () => {
+            sendFile(btn.dataset.type);
+            document.getElementById('attachMenu').style.display = 'none';
+        });
+    });
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('#emojiBtn')) document.getElementById('emojiPicker').style.display = 'none';
+        if (!e.target.closest('#attachBtn')) document.getElementById('attachMenu').style.display = 'none';
+    });
+});
+
+window.startPrivateChat = startPrivateChat;
+window.viewImage = viewImage;
+window.sendFile = sendFile;
+window.sendLocation = sendLocation;
